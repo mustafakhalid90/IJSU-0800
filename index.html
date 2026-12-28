@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جامعة الإمام جعفر الصادق (ع) | المعيار الثامن: المناهج (IJSU8000)</title>
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Tajawal', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#070C18',
+              900: '#0B1120',
+              800: '#111827',
+              700: '#1E293B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #0B1120;
+      --grid-color: rgba(148, 163, 184, 0.06);
+    }
+    html:not(.dark) {
+      --bg-canvas: #F8FAFC;
+      --grid-color: rgba(15, 23, 42, 0.05);
+    }
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: var(--bg-canvas);
+      overflow-x: hidden;
+    }
+    /* Subtle executive grid background */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.55);
+    }
+    /* Animated SVG edges */
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -32;
+      }
+    }
+    .edge-animated {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 2.2s linear infinite;
+    }
+    .edge-highlight {
+      stroke-dasharray: 8 5;
+      animation: dashFlow 0.9s linear infinite;
+      filter: drop-shadow(0 0 6px currentColor);
+    }
+    /* Node hover & transitions */
+    .svg-node {
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.25s ease;
+    }
+    .svg-node:hover .node-halo {
+      opacity: 0.45;
+    }
+    /* Smooth slide-over drawer */
+    .drawer-enter {
+      transform: translateX(0);
+    }
+    .drawer-exit {
+      transform: translateX(-100%);
+    }
+    /* Print Styles */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-report-container, #print-report-container * {
+        visibility: visible;
+      }
+      #print-report-container {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 20px;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- ==================== TOP NAVIGATION HEADER ==================== -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/90 bg-white/90 dark:bg-[#0B1120]/90 backdrop-blur-md">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Branding -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 via-amber-600 to-cyan-600 p-[1.5px] shadow-lg shadow-amber-500/15 shrink-0">
+          <div class="w-full h-full rounded-[10px] bg-slate-900 flex items-center justify-center text-amber-400 font-black text-lg">
+            8
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+              جامعة الإمام جعفر الصادق (ع)
+            </h1>
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+              IJSU8000
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+            الدليل التفاعلي للاعتماد المؤسسي — المعيار الثامن: المناهج
+          </p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher (3 Views) -->
+      <nav class="flex items-center bg-slate-100 dark:bg-slate-900/90 p-1 rounded-xl border border-slate-200 dark:border-slate-800 order-3 lg:order-2 w-full lg:w-auto justify-center">
+        <button onclick="switchView('network')" id="tab-network" class="view-tab flex-1 lg:flex-none px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5L6.5 7.5M14.5 10.5l3-3M9.5 13.5l-3 3M14.5 13.5l3 3"/></svg>
+          <span>شبكة الترابط</span>
+        </button>
+        <button onclick="switchView('presentation')" id="tab-presentation" class="view-tab flex-1 lg:flex-none px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span>وضع العرض للاجتماع</span>
+        </button>
+        <button onclick="switchView('dashboard')" id="tab-dashboard" class="view-tab flex-1 lg:flex-none px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>لوحة المتابعة والبحث</span>
+        </button>
+      </nav>
+
+      <!-- Branch Selector + HUD + Utilities -->
+      <div class="flex items-center gap-2 sm:gap-3 order-2 lg:order-3 flex-wrap">
+        <!-- Branch Selector -->
+        <div class="relative flex items-center">
+          <label for="branch-select" class="sr-only">اختر الفرع</label>
+          <select id="branch-select" onchange="changeBranch(this.value)" class="appearance-none bg-slate-100 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold rounded-xl pr-3 pl-7 py-2 focus:outline-none focus:ring-2 focus:ring-cyan-500 cursor-pointer">
+            <option value="baghdad">فرع بغداد</option>
+            <option value="najaf">فرع النجف الأشرف</option>
+            <option value="kirkuk">فرع كركوك</option>
+            <option value="muthanna">فرع المثنى</option>
+            <option value="dhiqar">فرع ذي قار</option>
+            <option value="maysan">فرع ميسان</option>
+            <option value="salahuddin">فرع صلاح الدين</option>
+            <option value="diwaniyah">فرع الديوانية</option>
+            <option value="nineveh">فرع نينوى</option>
+            <option value="general">فرع عام (تجريبي)</option>
+          </select>
+          <svg class="w-4 h-4 text-slate-400 absolute left-2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+
+        <!-- Overall Readiness HUD -->
+        <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80">
+          <div class="relative w-9 h-9 flex items-center justify-center">
+            <svg class="w-9 h-9 -rotate-90" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" class="text-slate-300 dark:text-slate-700" stroke-width="3.2"></circle>
+              <circle id="hud-ring" cx="18" cy="18" r="15" fill="none" stroke="#10B981" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="94.25" stroke-dashoffset="94.25" class="transition-all duration-500"></circle>
+            </svg>
+            <span id="hud-percent" class="absolute text-[10px] font-black text-slate-800 dark:text-white">0%</span>
+          </div>
+          <div class="leading-tight hidden sm:block">
+            <div class="text-[11px] font-bold text-slate-700 dark:text-slate-200">
+              <span id="hud-indicators-done">0</span> / 21 مؤشر
+            </div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400">
+              <span id="hud-checks-done">0</span> / <span id="hud-checks-total">0</span> بند تحقق
+            </div>
+          </div>
+        </div>
+
+        <!-- Utility Buttons -->
+        <div class="flex items-center gap-1.5">
+          <button onclick="toggleTheme()" title="تبديل الوضع الليلي / النهاري" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+            <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+          <button onclick="openPrintReport()" title="تقرير جاهزية الفرع (طباعة / تصدير)" class="p-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white shadow-sm transition-colors flex items-center gap-1 text-xs font-bold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span class="hidden md:inline">تقرير الفرع</span>
+          </button>
+          <button onclick="openResetModal()" title="تصفير قائمة التحقق للفرع الحالي" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-rose-500 hover:bg-rose-500/10 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 flex flex-col relative">
+
+    <!-- ==================== VIEW 1: INTERACTIVE CONNECTIVITY NETWORK ==================== -->
+    <section id="view-network" class="flex-1 flex flex-col relative">
+      <!-- Top Control & Focus Element Bar -->
+      <div class="bg-white/80 dark:bg-slate-900/75 border-b border-slate-200 dark:border-slate-800 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 z-20 backdrop-blur-sm">
+        <!-- Focus Element Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 max-w-full" id="network-element-pills">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Search & Zoom Controls -->
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <div class="relative flex-1 sm:w-64">
+            <input type="text" id="network-search" oninput="handleNetworkSearch(this.value)" placeholder="ابحث برمز أو كلمة (مثل IJSU8101، بولونيا)..." class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl pr-8 pl-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+            <svg class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <!-- Search Dropdown Results -->
+            <div id="network-search-results" class="hidden absolute top-full mt-1 right-0 left-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl max-h-64 overflow-y-auto z-50"></div>
+          </div>
+
+          <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-0.5">
+            <button onclick="zoomNetwork(1.2)" title="تكبير" class="p-1.5 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg text-slate-700 dark:text-slate-200">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+            </button>
+            <button onclick="zoomNetwork(0.82)" title="تصغير" class="p-1.5 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg text-slate-700 dark:text-slate-200">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M8 11h6"/></svg>
+            </button>
+            <button onclick="resetNetworkView()" title="إعادة ضبط العرض" class="px-2 py-1 text-[11px] font-bold hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg text-slate-700 dark:text-slate-200">
+              إعادة ضبط
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive SVG Canvas Wrapper -->
+      <div id="network-container" class="relative flex-1 min-h-[560px] lg:min-h-[680px] bg-grid-pattern overflow-hidden select-none cursor-grab active:cursor-grabbing">
+        <svg id="network-svg" class="w-full h-full block" viewBox="0 0 1400 950" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <filter id="glow-soft" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="6" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+            <filter id="glow-emerald" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feFlood flood-color="#10B981" flood-opacity="0.5" result="color" />
+              <feComposite in="color" in2="blur" operator="in" result="glow" />
+              <feMerge>
+                <feMergeNode in="glow" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <radialGradient id="center-grad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#1E293B" />
+              <stop offset="100%" stop-color="#0F172A" />
+            </radialGradient>
+          </defs>
+          <g id="network-viewport">
+            <g id="network-edges"></g>
+            <g id="network-nodes"></g>
+          </g>
+        </svg>
+
+        <!-- Floating Hover Tooltip -->
+        <div id="network-tooltip" class="hidden fixed pointer-events-none z-50 max-w-xs p-3 rounded-xl bg-slate-900/95 text-white border border-slate-700 shadow-2xl text-xs backdrop-blur-md"></div>
+
+        <!-- Floating Element Overview Card (shown when focusing an Element) -->
+        <div id="element-overview-card" class="hidden absolute top-4 right-4 z-30 w-80 max-w-[calc(100%-2rem)] bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl p-4">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Interactive Legend (Bottom) -->
+        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex flex-wrap items-center justify-center gap-3 px-4 py-2 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-lg backdrop-blur-md text-[11px] font-bold">
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-full border-2 border-slate-400 bg-slate-200 dark:bg-slate-800"></span>
+            <span>لم يبدأ (0%)</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-full border-2 border-amber-400 bg-amber-500/20 shadow-[0_0_8px_#F59E0B]"></span>
+            <span>قيد الإنجاز (1%–99%)</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-full bg-emerald-500 shadow-[0_0_8px_#10B981]"></span>
+            <span>مكتمل (100%)</span>
+          </div>
+          <span class="hidden sm:inline text-slate-400">|</span>
+          <span class="hidden sm:inline text-slate-500 dark:text-slate-400 font-medium">اضغط على أي مؤشر لفتح التفاصيل والتشيك ليست • اسحب للتحريك</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MEETING PRESENTATION MODE ==================== -->
+    <section id="view-presentation" class="hidden flex-1 flex flex-col bg-grid-pattern">
+      <!-- Slide Stage -->
+      <div class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 flex flex-col justify-center">
+        <div id="presentation-stage" class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl p-5 sm:p-8 min-h-[520px] flex flex-col justify-between transition-all">
+          <!-- Slide Content rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Presentation Bottom Control Bar -->
+      <div class="sticky bottom-0 z-30 bg-white/95 dark:bg-slate-900/95 border-t border-slate-200 dark:border-slate-800 px-4 py-3 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <!-- Prev / Counter / Next -->
+          <div class="flex items-center gap-2">
+            <button onclick="prevSlide()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+              <span>السابق</span>
+            </button>
+            <span id="slide-counter" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-extrabold text-cyan-600 dark:text-cyan-400">
+              1 / 27
+            </span>
+            <button onclick="nextSlide()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors">
+              <span>التالي</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+          </div>
+
+          <!-- Element Quick-Jump Pills -->
+          <div class="flex items-center gap-1.5 flex-wrap" id="presentation-jump-pills">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Fullscreen Toggle -->
+          <button onclick="toggleFullscreen()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+            <span class="hidden sm:inline">ملء الشاشة</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: MATRIX & FILTERABLE DASHBOARD ==================== -->
+    <section id="view-dashboard" class="hidden flex-1 max-w-[1500px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <!-- Summary Stats Row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="dashboard-stats">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Filter & Search Bar -->
+      <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-wrap items-center gap-3">
+        <div class="relative flex-1 min-w-[220px]">
+          <input type="text" id="dashboard-search" oninput="renderDashboard()" placeholder="ابحث في المؤشرات، الأدلة الرسمية، أو الجهة المسؤولة..." class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl pr-9 pl-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+          <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </div>
+        <select id="dashboard-element-filter" onchange="renderDashboard()" class="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-cyan-500">
+          <option value="all">كل العناصر (5)</option>
+        </select>
+        <select id="dashboard-status-filter" onchange="renderDashboard()" class="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-cyan-500">
+          <option value="all">كل الحالات</option>
+          <option value="completed">مكتمل (100%)</option>
+          <option value="inprogress">قيد الإنجاز (1%–99%)</option>
+          <option value="notstarted">لم يبدأ (0%)</option>
+        </select>
+      </div>
+
+      <!-- Indicators Grouped Grid -->
+      <div id="dashboard-grid" class="space-y-8">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== INDICATOR DETAIL & CHECKLIST SLIDE-OVER DRAWER ==================== -->
+  <div id="drawer-backdrop" onclick="closeDrawer()" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 transition-opacity"></div>
+  <aside id="indicator-drawer" class="fixed top-0 bottom-0 left-0 z-50 w-full max-w-2xl bg-white dark:bg-[#0F172A] border-r border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col transform -translate-x-full transition-transform duration-300">
+    <!-- Drawer Header -->
+    <div id="drawer-header" class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90">
+      <!-- Populated by JS -->
+    </div>
+    <!-- Drawer Tabs -->
+    <div class="flex border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 gap-2">
+      <button onclick="switchDrawerTab('evidence')" id="dtab-evidence" class="drawer-tab py-3 px-3 text-xs sm:text-sm font-bold border-b-2 transition-colors">
+        1. المطلوب والأدلة الرسمية
+      </button>
+      <button onclick="switchDrawerTab('proposal')" id="dtab-proposal" class="drawer-tab py-3 px-3 text-xs sm:text-sm font-bold border-b-2 transition-colors">
+        2. المقترح التنفيذي للفرع
+      </button>
+      <button onclick="switchDrawerTab('checklist')" id="dtab-checklist" class="drawer-tab py-3 px-3 text-xs sm:text-sm font-bold border-b-2 transition-colors">
+        3. قائمة التحقق (Checklist)
+      </button>
+    </div>
+    <!-- Drawer Scrollable Body -->
+    <div id="drawer-body" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
+      <!-- Populated by JS -->
+    </div>
+  </aside>
+
+  <!-- ==================== PRINT / EXPORT REPORT MODAL ==================== -->
+  <div id="print-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between no-print">
+        <h3 class="font-extrabold text-base">تقرير جاهزية الفرع — المعيار الثامن (IJSU8000)</h3>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="px-4 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            طباعة / حفظ PDF
+          </button>
+          <button onclick="closePrintReport()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="print-report-container" class="flex-1 overflow-y-auto p-6 bg-white text-slate-900">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RESET CONFIRMATION MODAL (No alert/confirm) ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center gap-3 text-rose-500">
+        <div class="w-10 h-10 rounded-full bg-rose-500/15 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+        </div>
+        <h3 class="font-extrabold text-base text-slate-900 dark:text-white">تأكيد تصفير بيانات الفرع</h3>
+      </div>
+      <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        هل أنت متأكد من تصفير جميع علامات التحقق (Checklist) والملاحظات المحفوظة للفرع المحدد حالياً (<strong id="reset-branch-name"></strong>)؟ لا يمكن التراجع عن هذه الخطوة.
+      </p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold hover:bg-slate-200 dark:hover:bg-slate-700">إلغاء</button>
+        <button onclick="confirmResetBranch()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold">نعم، تصفير الفرع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT DATA & APPLICATION LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. COMPLETE OFFICIAL DATA FOR STANDARD 8 (5 Elements, 21 Indicators, 95 Evidence Items)
+    // =========================================================================
+    const BRANCHES = {
+      baghdad: "فرع بغداد",
+      najaf: "فرع النجف الأشرف",
+      kirkuk: "فرع كركوك",
+      muthanna: "فرع المثنى",
+      dhiqar: "فرع ذي قار",
+      maysan: "فرع ميسان",
+      salahuddin: "فرع صلاح الدين",
+      diwaniyah: "فرع الديوانية",
+      nineveh: "فرع نينوى",
+      general: "فرع عام (تجريبي)"
+    };
+
+    const ELEMENTS = [
+      {
+        id: "E1",
+        num: 1,
+        code: "IJSU8100",
+        shortTitle: "الأهداف",
+        title: "العنصر 1: الأهداف",
+        goal: "ضمان مواءمة أهداف المناهج مع فلسفة الدولة التعليمية وسوق العمل وإكساب الطلبة مهارات تخصصية قابلة للقياس.",
+        color: "#06B6D4", // Cyan
+        pos: { x: 930, y: 245 }
+      },
+      {
+        id: "E2",
+        num: 2,
+        code: "IJSU8200",
+        shortTitle: "محتوى المنهج",
+        title: "العنصر 2: محتوى المنهج",
+        goal: "التأكد من دقة توصيف المقررات وتوافق المحتوى مع رسالة الجامعة والمفاهيم الأساسية والأنشطة التطبيقية والتنمية المستدامة.",
+        color: "#3B82F6", // Blue
+        pos: { x: 1020, y: 540 }
+      },
+      {
+        id: "E3",
+        num: 3,
+        code: "IJSU8300",
+        shortTitle: "استراتيجيات التعليم",
+        title: "العنصر 3: استراتيجيات التعليم والتعلم",
+        goal: "توفير بيئة تعليمية شاملة وتفاعلية تشمل ذوي الاحتياجات الخاصة والتعلم الإلكتروني والتغذية الراجعة من الطلبة.",
+        color: "#10B981", // Emerald
+        pos: { x: 700, y: 715 }
+      },
+      {
+        id: "E4",
+        num: 4,
+        code: "IJSU8400",
+        shortTitle: "التقويم والتطوير",
+        title: "العنصر 4: التقويم وتطوير المناهج وتحديثها",
+        goal: "تقويم فعالية نظام القياس وتحديث المقررات بانتظام ونشر نتاجات التعلم وإشراك الجهات المستفيدة وسوق العمل.",
+        color: "#F59E0B", // Amber/Gold
+        pos: { x: 375, y: 530 }
+      },
+      {
+        id: "E5",
+        num: 5,
+        code: "IJSU8500",
+        shortTitle: "التعاون الدولي",
+        title: "العنصر 5: التعاون الدولي في تقويم البرنامج",
+        goal: "مقارنة مخرجات البرامج بالمعايير العالمية الرصينة وتفعيل مذكرات التفاهم واستضافة خبراء المناهج الدوليين.",
+        color: "#8B5CF6", // Violet
+        pos: { x: 470, y: 245 }
+      }
+    ];
+
+    const INDICATORS = [
+      // ==================== ELEMENT 1 (IJSU8100) ====================
+      {
+        id: "IJSU8101",
+        num: "8.1.1",
+        elementId: "E1",
+        pos: { x: 1030, y: 105 },
+        text: "تراعي أهداف المناهج فلسفة الدولة التعليمية وحاجات الطلبة وسوق العمل ومجتمع المعرفة وطبيعة العصر.",
+        responsible: "اللجنة العلمية في القسم + شعبة ضمان الجودة + عمادة الفرع",
+        evidence: [
+          { code: "IJSU8101A", text: "الاستراتيجية الوطنية للتربية والتعليم في العراق (2022–2031)", type: "central" },
+          { code: "IJSU8101B", text: "أمر جامعي مرقم (2367) في (9-11-2024) لتشكيل اللجنة المركزية لتطوير وتحديث المناهج الدراسية", type: "central" },
+          { code: "IJSU8101C", text: "محاضر اجتماعات اللجنة المركزية (تتضمن مناقشة تطوير المناهج بما يسهم في تحقيق الاستراتيجية الوطنية للتربية والتعليم)", type: "branch" },
+          { code: "IJSU8101D", text: "أمر جامعي مرقم (2098) في (10-11-2025) لتشكيل المجلس الاستشاري الصناعي", type: "central" },
+          { code: "IJSU8101E", text: "محاضر اجتماعات المجلس الاستشاري الصناعي (تتضمن مناقشة تطوير المناهج)", type: "branch" },
+          { code: "IJSU8101F", text: "محضر لمجلس الجامعة يناقش تحديث المناهج الدراسية", type: "branch" },
+          { code: "IJSU8101G", text: "استطلاعات رأي حول احتياجات الطلبة وتضمينها في المناهج", type: "branch" },
+          { code: "IJSU8101H", text: "وثائق وصف البرامج للبرامج الدراسية ووصف المقررات لعدد من برامج الجامعة", type: "branch" }
+        ],
+        proposals: [
+          "تشكيل لجنة فرعية لتطوير وتحديث المناهج داخل كل قسم في الفرع وربطها باللجنة المركزية.",
+          "إعداد استبانة إلكترونية (Google Forms) لقياس احتياجات الطلبة وسوق العمل وتحليل نتائجها وتوثيق كيفية تضمينها في مفردات المقررات.",
+          "عقد اجتماع رسمي لمجلس القسم/الفرع لمناقشة مواءمة المناهج مع الاستراتيجية الوطنية (2022–2031) وتحرير محضر موقع ومؤرخ.",
+          "حفظ نسخة من الأوامر الجامعية المركزية (2367 و 2098) داخل مجلد IJSU8101 الخاص بالفرع مع إرفاق وثائق وصف البرامج والمقررات المحدثة."
+        ],
+        proTip: "احرص أن يذكر محضر الاجتماع صراحةً عبارة (مواءمة أهداف المنهج مع الاستراتيجية الوطنية 2022-2031 ومتطلبات سوق العمل).",
+        branchTasks: [
+          "إصدار أمر إداري بتشكيل اللجنة الفرعية لتحديث المناهج في الفرع",
+          "تنفيذ وتحليل استبانة احتياجات الطلبة وسوق العمل في الفرع"
+        ]
+      },
+      {
+        id: "IJSU8102",
+        num: "8.1.2",
+        elementId: "E1",
+        pos: { x: 1175, y: 215 },
+        text: "تركز أهداف المناهج التخصصية على إكساب الطلبة المهارات التخصصية المهنية بصياغة إجرائية قابلة للتطبيق والقياس والملاحظة.",
+        responsible: "رئاسة القسم + وحدة القياس والتقويم + التدريسيون",
+        evidence: [
+          { code: "IJSU8102A", text: "نماذج استمارات وصف البرامج الأكاديمية", type: "branch" },
+          { code: "IJSU8102B", text: "نماذج استمارات وصف المقررات الدراسية", type: "branch" },
+          { code: "IJSU8102C", text: "أمر جامعي مرقم (2702) في (23-12-2024) بتشكيل وحدة القياس والتقويم", type: "central" },
+          { code: "IJSU8102D", text: "استبانة رأي الطلبة حول استراتيجيات التدريس القائمة على المهارات", type: "branch" },
+          { code: "IJSU8102E", text: "نماذج من الأسئلة الامتحانية تبين قياس وملاحظة المهارات", type: "branch" }
+        ],
+        proposals: [
+          "مراجعة صياغة مخرجات التعلم في استمارات وصف المقررات لاستخدام أفعال إجرائية قابلة للقياس (مثل: يصمم، يحلل، يطبق، يختبر) بدلاً من أفعال عامة (يفهم، يعرف).",
+          "جمع عينات من الأسئلة الامتحانية (النظرية والعملية) وربط كل سؤال بالمهارة التخصصية التي يقيسها (جدول المواصفات / Blueprint).",
+          "توزيع استبانة رأي الطلبة حول التدريس القائم على المهارات وإعداد تقرير إحصائي مختصر بنتائجها.",
+          "تسمية مخول لوحدة القياس والتقويم في الفرع للتنسيق مع الوحدة المركزية المشكلة بالأمر (2702)."
+        ],
+        proTip: "أرفق خريطة ربط بسيطة توضح كيف يقيس السؤال الامتحاني المهارة المذكورة في وصف المقرر.",
+        branchTasks: [
+          "تدقيق الأفعال الإجرائية في مخرجات التعلم لجميع مقررات القسم",
+          "تسمية مخول لوحدة القياس والتقويم في الفرع"
+        ]
+      },
+
+      // ==================== ELEMENT 2 (IJSU8200) ====================
+      {
+        id: "IJSU8201",
+        num: "8.2.1",
+        elementId: "E2",
+        pos: { x: 1260, y: 365 },
+        text: "يساعد محتوى المقررات الدراسية في البرنامج الأكاديمي على اكتساب الطلبة المفاهيم الأساسية في مجال التخصص.",
+        responsible: "اللجنة العلمية في القسم + التدريسيون",
+        evidence: [
+          { code: "IJSU8201A", text: "نماذج استمارة البرنامج الأكاديمي", type: "branch" },
+          { code: "IJSU8201B", text: "نماذج وصف المقررات الدراسية تتضمن المفاهيم الأساسية في كل تخصص", type: "branch" },
+          { code: "IJSU8201C", text: "دليل استراتيجيات التدريس الحديثة", type: "central" },
+          { code: "IJSU8201D", text: "استبانات للطلبة حول مدى استفادتهم من المحتوى في اكتساب المفاهيم الأساسية", type: "branch" },
+          { code: "IJSU8201E", text: "نماذج من الأسئلة الامتحانية تتضمن المفاهيم الأساسية", type: "branch" }
+        ],
+        proposals: [
+          "التأكد من أن مفردات المواد التأسيسية (المرحلتين الأولى والثانية خاصة) تغطي المفاهيم الأساسية للتخصص وموثقة في استمارة وصف المقرر.",
+          "تعميم دليل استراتيجيات التدريس الحديثة على جميع تدريسيي الفرع وتوثيق الاستلام/العلم.",
+          "تنفيذ استبانة سريعة للطلبة في نهاية الفصل الدراسي لقياس مدى استيعابهم للمفاهيم الأساسية وإرفاق عينات أسئلة امتحانية تثبت قياسها."
+        ],
+        proTip: "اختَر 3 إلى 5 مقررات جوهرية من كل قسم كنماذج مكتملة وممتازة لعرضها في ملف الدليل.",
+        branchTasks: [
+          "تعميم دليل استراتيجيات التدريس الحديثة على تدريسيي الفرع",
+          "تجهيز 3–5 نماذج مقررات تأسيسية مع أسئلتها الامتحانية"
+        ]
+      },
+      {
+        id: "IJSU8202",
+        num: "8.2.2",
+        elementId: "E2",
+        pos: { x: 1295, y: 475 },
+        text: "توصف المقررات الدراسية في البرامج الأكاديمية بشكل دقيق متضمنة معلومات عامة عن المقرر، ووصف مختصر للمقرر يضم مخرجات التعلم للمقرر، والمفردات التي يشتمل عليها المقرر، والمصادر المعتمدة في المقرر، والأساليب المعتمدة في تقويم المقرر.",
+        responsible: "شعبة ضمان الجودة + مقررو الأقسام + التدريسيون",
+        evidence: [
+          { code: "IJSU8202A", text: "كتاب رسمي مرقم (73) في (22-5-2024) باعتماد استمارات البرنامج الأكاديمي ووصف المقرر الدراسي صادر من قسم ضمان الجودة", type: "central" },
+          { code: "IJSU8202B", text: "نماذج استمارة البرنامج الأكاديمي", type: "branch" },
+          { code: "IJSU8202C", text: "نماذج وصف المقررات الدراسية", type: "branch" }
+        ],
+        proposals: [
+          "إلزام جميع التدريسيين باستخدام القالب الرسمي الموحد المعتمد بموجب الكتاب (73) بتاريخ 22-5-2024 دون تعديل هيكليته.",
+          "تدقيق كل استمارة وصف مقرر للتأكد من عدم ترك أي حقل فارغ: (معلومات عامة، وصف مختصر، مخرجات التعلم، المفردات الأسبوعية، المصادر الحديثة، أساليب وتوزيع درجات التقويم).",
+          "أرشفة جميع الاستمارات بصيغة PDF منظمة حسب المرحلة الدراسية والفصل داخل مجلد القسم."
+        ],
+        proTip: "أكثر سبب لضعف هذا المؤشر هو نقص المصادر الحديثة أو ترك جدول توزيع الدرجات فارغاً—دقق هذين الحقلين أولاً.",
+        branchTasks: [
+          "تدقيق اكتمال جميع حقول استمارات وصف المقررات (القالب الرسمي 73)",
+          "أرشفة الاستمارات بصيغة PDF مرتبة حسب المرحلة والفصل"
+        ]
+      },
+      {
+        id: "IJSU8203",
+        num: "8.2.3",
+        elementId: "E2",
+        pos: { x: 1295, y: 585 },
+        text: "يتوافق محتوى البرنامج الأكاديمي مع رسالة المؤسسة التعليمية المعلنة وأهدافها.",
+        responsible: "إدارة الفرع + اللجنة العلمية + شعبة ضمان الجودة",
+        evidence: [
+          { code: "IJSU8203A", text: "كتاب مرقم (1665) في (1-10-2025) يوضح رسالة جامعة الإمام جعفر الصادق (ع) والأهداف", type: "central" },
+          { code: "IJSU8203B", text: "نماذج وصف المقرر الدراسي", type: "branch" },
+          { code: "IJSU8203C", text: "نماذج استمارة البرنامج الأكاديمي", type: "branch" },
+          { code: "IJSU8203D", text: "محضر اجتماع اللجنة المركزية لتطوير وتحديث المناهج الدراسية يناقش مدى توافق محتوى البرامج الدراسية مع رسالة الجامعة", type: "branch" }
+        ],
+        proposals: [
+          "تعليق ونشر رسالة وأهداف الجامعة المعتمدة بالكتاب (1665) في الأقسام والموقع وتضمينها في مقدمة استمارة وصف البرنامج الأكاديمي لكل قسم.",
+          "إعداد مصفوفة توافق (Alignment Matrix) بسيطة من صفحة واحدة تربط أهداف القسم ومقرراته برسالة الجامعة.",
+          "توثيق مناقشة هذا التوافق في محضر اجتماع اللجنة الفرعية لتحديث المناهج في الفرع."
+        ],
+        proTip: "مصفوفة ربط من صفحة واحدة بين أهداف البرنامج ورسالة الجامعة تقنع لجان الاعتماد فوراً.",
+        branchTasks: [
+          "إعداد مصفوفة توافق (Alignment Matrix) لكل قسم في الفرع",
+          "توثيق مناقشة التوافق في محضر اللجنة الفرعية للمناهج"
+        ]
+      },
+      {
+        id: "IJSU8204",
+        num: "8.2.4",
+        elementId: "E2",
+        pos: { x: 1255, y: 695 },
+        text: "يتضمن محتوى مقررات البرنامج الأكاديمي خبرات وأنشطة معرفية وميدانية وتطبيقية بشكل يساعد الطلبة على تطوير معارفهم ومهاراتهم واتجاهاتهم النفسية.",
+        responsible: "رئاسة القسم + مسؤولو المختبرات + وحدة النشاطات الطلابية",
+        evidence: [
+          { code: "IJSU8204A", text: "نماذج من وصف المقرر الدراسي لعدد من أقسام الجامعة تتضمن خبرات وأنشطة معرفية وميدانية وتطبيقية", type: "branch" },
+          { code: "IJSU8204B", text: "نماذج استمارة البرنامج الأكاديمي لعدد من برامج الجامعة", type: "branch" },
+          { code: "IJSU8204C", text: "نماذج من جدول الدروس الأسبوعي يتضمن المواد النظرية والعملية", type: "branch" }
+        ],
+        proposals: [
+          "إرفاق جداول الدروس الأسبوعية المعتمدة والموقعة التي تُظهر بوضوح الساعات النظرية والعملية والمختبرية والسريرية/الميدانية.",
+          "توثيق الزيارات العلمية الميدانية والأنشطة التطبيقية والورش بصور وتقارير قصيرة وأوامر إدارية.",
+          "التأكد من ذكر الأنشطة التطبيقية وتطوير الاتجاهات المهنية والأخلاقية في حقول وصف المقررات."
+        ],
+        proTip: "الجداول الأسبوعية الموقعة التي تفصل بين النظري والعملي دليل ذهبي وسريع التجهيز.",
+        branchTasks: [
+          "جمع الجداول الأسبوعية الموقعة (نظري + عملي) لكل المراحل",
+          "توثيق الزيارات العلمية والأنشطة التطبيقية بصور وتقارير"
+        ]
+      },
+      {
+        id: "IJSU8205",
+        num: "8.2.5",
+        elementId: "E2",
+        pos: { x: 1165, y: 790 },
+        text: "يشجع محتوى مقررات البرنامج الأكاديمي على التنمية المهنية المستدامة.",
+        responsible: "لجنة بحوث التخرج + وحدة التنمية المستدامة + رئاسة القسم",
+        evidence: [
+          { code: "IJSU8205A", text: "قائمة بالمقررات الدراسية التي لها علاقة بأهداف التنمية المستدامة (SDGs)", type: "branch" },
+          { code: "IJSU8205B", text: "نماذج وصف المقررات الدراسية تتضمن مهارات التنمية المستدامة", type: "branch" },
+          { code: "IJSU8205C", text: "نماذج من مشاريع التخرج وأمر إداري بتشكيل لجنة بحوث التخرج المرقم (968) في (18-10-2025)", type: "branch" },
+          { code: "IJSU8205D", text: "نماذج من الجداول الأسبوعية تتضمن الجانب العملي", type: "branch" },
+          { code: "IJSU8205E", text: "نماذج من أسئلة العملي لبعض المواد الدراسية", type: "branch" }
+        ],
+        proposals: [
+          "إعداد جدول حصر لجميع المقررات في الفرع التي ترتبط بأي هدف من أهداف التنمية المستدامة الـ 17 (SDGs) وذكر رقم الهدف المقابل لكل مقرر.",
+          "إصدار أمر إداري بتشكيل لجنة بحوث التخرج في الفرع وتوجيه بعض مشاريع التخرج لخدمة التنمية المستدامة والمهنية وحفظ نماذج منها.",
+          "جمع نماذج من أسئلة الامتحانات العملية (المختبرية/التطبيقية) وإرفاقها مع الجداول العملية."
+        ],
+        proTip: "اربط عناوين 3–5 بحوث تخرج بأهداف التنمية المستدامة (مثل الصحة الجيدة SDG3، التعليم الجيد SDG4، الابتكار SDG9).",
+        branchTasks: [
+          "إعداد جدول حصر المقررات المرتبطة بأهداف التنمية المستدامة (SDGs)",
+          "إرفاق نماذج بحوث تخرج وأسئلة امتحانات عملية"
+        ]
+      },
+      {
+        id: "IJSU8206",
+        num: "8.2.6",
+        elementId: "E2",
+        pos: { x: 1035, y: 845 },
+        text: "يراعي محتوى مقررات البرنامج الأكاديمي التوازن بين حاجات الفرد والمجتمع.",
+        responsible: "اللجنة العلمية + المجلس الاستشاري الصناعي/المجتمعي بالفرع",
+        evidence: [
+          { code: "IJSU8206A", text: "أمر جامعي مرقم (2367) في (9-11-2024) بتشكيل اللجنة المركزية لتطوير وتحديث المناهج الدراسية", type: "central" },
+          { code: "IJSU8206B", text: "أمر جامعي في (10-11-2025) بتشكيل المجلس الاستشاري الصناعي", type: "central" },
+          { code: "IJSU8206C", text: "محاضر مناقشة مدى مراعاة المقررات لحاجات المجتمع", type: "branch" },
+          { code: "IJSU8206D", text: "نماذج استمارات وصف البرامج الدراسية", type: "branch" },
+          { code: "IJSU8206E", text: "نماذج وصف المقررات الدراسية", type: "branch" }
+        ],
+        proposals: [
+          "إبراز المقررات التي تنمي مهارات الفرد (القيادة، التفكير، اللغة، الحاسوب، الأخلاقيات المهنية) مقابل المقررات التي تلبي حاجات المجتمع وسوق العمل المحلي في المحافظة.",
+          "عقد جلسة لمناقشة حاجات المجتمع المحلي في محافظة الفرع وتوثيق توصياتها في محضر رسمي (يوازي IJSU8206C).",
+          "تضمين الملاحظات المجتمعية في تحديث استمارات وصف البرامج والمقررات."
+        ],
+        proTip: "كل فرع في المحافظات لديه ميزة محلية—وثّق كيف تلبي مقرراتكم حاجة سوق العمل في محافظتكم تحديداً.",
+        branchTasks: [
+          "عقد جلسة وتوثيق محضر حول مراعاة المقررات لحاجات مجتمع المحافظة"
+        ]
+      },
+
+      // ==================== ELEMENT 3 (IJSU8300) ====================
+      {
+        id: "IJSU8301",
+        num: "8.3.1",
+        elementId: "E3",
+        pos: { x: 880, y: 865 },
+        text: "تعمل المؤسسة التعليمية على توفير المتطلبات اللازمة لتعلم الطلبة ذوي الاحتياجات التعليمية الخاصة من طرائق ووسائل تقنية.",
+        responsible: "شعبة شؤون الطلبة + الإدارة والصيانة + وحدة ذوي الاحتياجات الخاصة",
+        evidence: [
+          { code: "IJSU8301A", text: "أمر جامعي مرقم (2511) في (1-12-2024) بتشكيل شعبة/وحدة ذوي الاحتياجات الخاصة", type: "central" },
+          { code: "IJSU8301B", text: "الهيكل الإداري التنظيمي يبين شعبة ذوي الاحتياجات الخاصة", type: "branch" },
+          { code: "IJSU8301C", text: "بيان طرائق تدريس ذوي الاحتياجات الخاصة", type: "branch" },
+          { code: "IJSU8301D", text: "صور للبنى التحتية الخاصة لذوي الاحتياجات الخاصة", type: "branch" },
+          { code: "IJSU8301E", text: "نشاطات ذوي الاحتياجات الخاصة", type: "branch" }
+        ],
+        proposals: [
+          "تسمية مخول لشعبة ذوي الاحتياجات الخاصة في الفرع وإدراجه ضمن الهيكل التنظيمي المعلن للفرع.",
+          "تصوير البنى التحتية المهيأة في بناية الفرع (المنحدرات Ramps، المصاعد، المرافق الصحية المخصصة، المواقف القريبة، المقاعد المخصصة في القاعات).",
+          "إعداد وتعميم دليل مختصر بطرائق التدريس والوسائل التقنية المساندة لذوي الاحتياجات الخاصة وتوثيق أي نشاط أو دعم أو تسهيلات امتحانية مقدمة لهم."
+        ],
+        proTip: "حتى لو كان عدد الطلبة ذوي الاحتياجات الخاصة قليلاً أو صفراً حالياً، يجب إثبات جاهزية البنى التحتية وتوفر السياسة والمخول.",
+        branchTasks: [
+          "تسمية مخول ذوي الاحتياجات الخاصة وتحديث الهيكل التنظيمي للفرع",
+          "تجهيز ملف صور البنى التحتية المهيأة (منحدرات، مصاعد، مرافق)"
+        ]
+      },
+      {
+        id: "IJSU8302",
+        num: "8.3.2",
+        elementId: "E3",
+        pos: { x: 755, y: 885 },
+        text: "تستعمل استراتيجيات متعددة للتعليم والتعلم تشجع الطلبة على التفكير الناقد وحل المشكلات وتنمي مهاراتهم الأدائية.",
+        responsible: "الأقسام العلمية + وحدة التدريب الصيفي + وحدة النشاطات الطلابية",
+        evidence: [
+          { code: "IJSU8302A", text: "دليل طرائق التدريس", type: "central" },
+          { code: "IJSU8302B", text: "نماذج استمارات وصف البرنامج الأكاديمي", type: "branch" },
+          { code: "IJSU8302C", text: "أوامر إدارية للتدريب الصيفي", type: "branch" },
+          { code: "IJSU8302D", text: "نموذج مشاريع تخرج", type: "branch" },
+          { code: "IJSU8302E", text: "نماذج من مناظرات طلبة جامعة الإمام الصادق مع الجامعات الأخرى", type: "branch" },
+          { code: "IJSU8302F", text: "نماذج من الندوات التخصصية", type: "branch" }
+        ],
+        proposals: [
+          "جمع وأرشفة الأوامر الإدارية الخاصة بالتدريب الصيفي للطلبة وتقارير التقييم الصادرة من جهات التدريب.",
+          "تنظيم وتوثيق مناظرات علمية طلابية (بين الأقسام أو مع جامعات المحافظة) وندوات وحلقات نقاشية تخصصية مع صور وأوامر إدارية وقوائم حضور.",
+          "اختيار نماذج متميزة من مشاريع التخرج القائمة على حل مشكلات واقعية وإبراز تنوع استراتيجيات التدريس (العصف الذهني، التعلم التعاوني، دراسة الحالة) في وصف البرامج."
+        ],
+        proTip: "كل ندوة أو مناظرة أو ورشة بدون (أمر إداري + قائمة حضور + صور + تقرير من صفحة) لا تُحتسب كدليل مكتمل.",
+        branchTasks: [
+          "أرشفة أوامر التدريب الصيفي وتقارير جهات التدريب",
+          "توثيق ندوة تخصصية ومناظرة طلابية بملف مكتمل (أمر + حضور + صور)"
+        ]
+      },
+      {
+        id: "IJSU8303",
+        num: "8.3.3",
+        elementId: "E3",
+        pos: { x: 630, y: 885 },
+        text: "تطور استراتيجيات التعليم والتعلم في المؤسسة التعليمية وفقاً لعملية التغذية الراجعة من قبل الطلبة التي تساعد في تقويم تلك الاستراتيجية وتطويرها.",
+        responsible: "شعبة ضمان الجودة + وحدة القياس والتقويم",
+        evidence: [
+          { code: "IJSU8303A", text: "كتاب مرقم (348) في (15-2-2025) المتضمن سياسة التغذية الراجعة المعتمدة في جامعة الإمام جعفر الصادق (ع)", type: "central" },
+          { code: "IJSU8303B", text: "استبانة رأي الطالب بالبرنامج الأكاديمي", type: "branch" },
+          { code: "IJSU8303C", text: "استبانة رأي الطالب بالتدريسي", type: "branch" },
+          { code: "IJSU8303D", text: "استبانة جودة التعليم والتعلم", type: "branch" }
+        ],
+        proposals: [
+          "تعميم سياسة التغذية الراجعة (كتاب 348) وتطبيق الاستبانات الثلاث المعتمدة إلكترونياً على طلبة الفرع بنهاية كل فصل دراسي.",
+          "الأهم من جمع الاستبانات: إعداد 'تقرير تحليل نتائج التغذية الراجعة والإجراءات التصحيحية المتخذة' لإثبات أن آراء الطلبة أدت فعلاً إلى تطوير التدريس!",
+          "حفظ الرسوم البيانية لنتائج الاستبانات وتوصيات مجلس القسم بناءً عليها في ملف IJSU8303."
+        ],
+        proTip: "المقيّم يسأل دائماً: ماذا فعلتم بعد نتائج الاستبانة؟ أرفق دائماً فقرة (الإجراء التطويري المتخذ).",
+        branchTasks: [
+          "تنفيذ الاستبانات الثلاث إلكترونياً لطلبة الفرع",
+          "إعداد تقرير تحليل النتائج مع فقرة (الإجراءات التطويرية المتخذة)"
+        ]
+      },
+      {
+        id: "IJSU8304",
+        num: "8.3.4",
+        elementId: "E3",
+        pos: { x: 505, y: 860 },
+        text: "تعمل المؤسسة التعليمية على استعمال طرائق التعلم الإلكترونية والتفاعلية الحديثة.",
+        responsible: "وحدة تكنولوجيا المعلومات (IT) + التعليم الإلكتروني + الأقسام العلمية",
+        evidence: [
+          { code: "IJSU8304A", text: "دليل مسار بولونيا المرقم (2906) في (3-5-2023)", type: "central" },
+          { code: "IJSU8304B", text: "نظام إدارة الجامعات (10744) في (25-5-2025)", type: "central" },
+          { code: "IJSU8304C", text: "صور للشاشات الذكية والأجهزة الحديثة", type: "branch" }
+        ],
+        proposals: [
+          "توثيق تفعيل نظام إدارة الجامعات والمنصات الإلكترونية (مثل Microsoft Teams / Google Classroom / نظام بولونيا) عبر لقطات شاشة حية لصفوف ومقررات الفرع.",
+          "التقاط صور عالية الجودة للقاعات المجهزة بالشاشات الذكية والسبورات التفاعلية وأجهزة العرض والمختبرات الحاسوبية أثناء المحاضرات.",
+          "حفظ نسخة من دليل مسار بولونيا (2906) وكتاب نظام إدارة الجامعات (10744) وإثبات استخدام الأدوات التفاعلية الحديثة (مثل الاختبارات الإلكترونية والمنصات التفاعلية)."
+        ],
+        proTip: "أضف لقطات شاشة لتفاعل الطلبة الفعلي على المنصة الإلكترونية وليس فقط صوراً لأجهزة مطفأة.",
+        branchTasks: [
+          "تصوير القاعات والشاشات الذكية أثناء المحاضرات الفعلية",
+          "أخذ لقطات شاشة لتفاعل الطلبة على المنصة الإلكترونية ونظام الجامعة"
+        ]
+      },
+
+      // ==================== ELEMENT 4 (IJSU8400) ====================
+      {
+        id: "IJSU8401",
+        num: "8.4.1",
+        elementId: "E4",
+        pos: { x: 355, y: 830 },
+        text: "يتم تقويم قدرة وفعالية نظام التقويم والقياس الخاص بتحصيل الطلبة في المؤسسة التعليمية بصورة منتظمة.",
+        responsible: "وحدة القياس والتقويم + اللجنة الامتحانية + رئاسة القسم",
+        evidence: [
+          { code: "IJSU8401A", text: "أمر جامعي مرقم (2702) في (23-12-2024) لتشكيل وحدة القياس والتقويم العلمي", type: "central" },
+          { code: "IJSU8401B", text: "دليل أساليب التقييم والتقويم", type: "central" },
+          { code: "IJSU8401C", text: "نماذج استمارة الوصف للبرنامج الأكاديمي", type: "branch" },
+          { code: "IJSU8401D", text: "نماذج استمارة وصف المقرر", type: "branch" },
+          { code: "IJSU8401E", text: "استبانة تبين مدى رضا الطلبة عن المنهاج الدراسي", type: "branch" },
+          { code: "IJSU8401F", text: "نماذج من نتائج الطلبة", type: "branch" }
+        ],
+        proposals: [
+          "إجراء تحليل إحصائي منتظم لنتائج الطلبة (نسب النجاح، التوزيع الطبيعي للدرجات، المواد ذات نسب الرسوب العالية) في نهاية كل فصل ومناقشته لتقييم فعالية الامتحانات.",
+          "إرفاق نماذج من كشوفات النتائج النهائية (مع مراعاة خصوصية البيانات أو كملخصات إحصائية رسمية) مع استبانة رضا الطلبة عن المنهاج.",
+          "تعميم دليل أساليب التقييم والتقويم والالتزام به في جميع الأقسام."
+        ],
+        proTip: "تحليل نسب النجاح ومقارنتها بين الأدوار/الفصول هو أقوى إثبات على تقويم فعالية نظام القياس.",
+        branchTasks: [
+          "إعداد تقرير إحصائي لتحليل نسب النجاح والرسوب للفصل الدراسي",
+          "تعميم دليل أساليب التقييم والتقويم على اللجان الامتحانية"
+        ]
+      },
+      {
+        id: "IJSU8402",
+        num: "8.4.2",
+        elementId: "E4",
+        pos: { x: 225, y: 765 },
+        text: "يتيح نظام التقويم والقياس في المؤسسة التعليمية بيانات منتظمة وشاملة بشأن جودة المنهج.",
+        responsible: "وحدة القياس والتقويم + اللجنة الامتحانية + شعبة ضمان الجودة",
+        evidence: [
+          { code: "IJSU8402A", text: "أمر جامعي مرقم (2702) في (23-12-2024) بتشكيل وحدة القياس والتقويم العلمي", type: "central" },
+          { code: "IJSU8402B", text: "استبانة تبين مدى رضا الطلبة عن المنهاج الدراسي", type: "branch" },
+          { code: "IJSU8402C", text: "نماذج من السعي السنوي", type: "branch" }
+        ],
+        proposals: [
+          "توثيق وإرفاق نماذج منظمة من قوائم السعي السنوي / الفصلي للطلبة التي توضح تنوع مفردات التقييم (اختبارات يومية، تقارير، مختبر، حضور، امتحان فصلي).",
+          "ربط بيانات السعي السنوي ونتائج استبانات رضا الطلبة في تقرير دوري مختصر يقدّم مؤشرات واضحة عن جودة المنهج ومدى استيعاب الطلبة له."
+        ],
+        proTip: "استخدم لوحة بيانات (Dashboard) أو رسماً بيانياً بسيطاً لملخص السعي والرضا—يعكس احترافية عالية.",
+        branchTasks: [
+          "أرشفة نماذج قوائم السعي السنوي/الفصلي المفصلة حسب أدوات التقييم",
+          "إعداد ملخص بياني يربط السعي السنوي برضا الطلبة"
+        ]
+      },
+      {
+        id: "IJSU8403",
+        num: "8.4.3",
+        elementId: "E4",
+        pos: { x: 135, y: 670 },
+        text: "يتم تحديث المناهج (المقررات) عن طريق إدخال بعض التجديدات المعاصرة في ميدان التخصص وحاجات المجتمع وسوق العمل بصورة منتظمة.",
+        responsible: "لجنة تحديث المناهج في الكلية/الفرع + رئاسة القسم",
+        evidence: [
+          { code: "IJSU8403A", text: "أمر جامعي مرقم (2367) في (9-11-2024) لتشكيل اللجنة المركزية لتطوير وتحديث المناهج الدراسية", type: "central" },
+          { code: "IJSU8403B", text: "نموذج محضر اجتماع لجنة تطوير وتحديث المناهج", type: "branch" },
+          { code: "IJSU8403C", text: "نموذج استبانة رأي الطلبة حول استراتيجيات التدريس", type: "branch" },
+          { code: "IJSU8403D", text: "نموذج من لجان تحديث المناهج في الكليات", type: "branch" },
+          { code: "IJSU8403E", text: "أعمام لجنة العمداء", type: "central" }
+        ],
+        proposals: [
+          "إصدار أمر إداري بتشكيل لجنة تحديث المناهج داخل الفرع/الكلية وعقد اجتماعات دورية (فصلية أو سنوية) لها.",
+          "توثيق حالات فعلية لتحديث مفردات مقررات (مثلاً: إدخال موضوعات الذكاء الاصطناعي أو التقنيات الحديثة في التخصص ضمن النسبة المسموح بها وزارياً) مع إرفاق أعمامات لجان العمداء ذات الصلة.",
+          "إعداد جدول مقارنة (قبل التحديث / بعد التحديث) لإظهار التجديدات المعاصرة المضافة بشكل ملموس."
+        ],
+        proTip: "جدول (قبل وبعد التحديث) حتى لو لـ 3 مقررات فقط يعد دليلاً عملياً ملموساً جداً.",
+        branchTasks: [
+          "إعداد جدول مقارنة (قبل وبعد التحديث) لـ 3 مقررات على الأقل",
+          "أرشفة أعمامات لجان العمداء ومحضر لجنة التحديث"
+        ]
+      },
+      {
+        id: "IJSU8404",
+        num: "8.4.4",
+        elementId: "E4",
+        pos: { x: 100, y: 560 },
+        text: "يتم نشر نتاجات التعلم لكل برنامج أكاديمي مع وجود الأدلة التي تدل على امتلاك الطلبة الخريجين لهذه النتاجات مقارنة بالأعوام السابقة.",
+        responsible: "وحدة الموقع الإلكتروني والإعلام + شعبة ضمان الجودة + التسجيل",
+        evidence: [
+          { code: "IJSU8404A", text: "رابط إلكتروني لأسماء الطلبة الأوائل في الجامعة على الموقع الإلكتروني (https://ijsu.edu.iq/ar/p-top-graduates)", type: "central" },
+          { code: "IJSU8404B", text: "نماذج استمارات البرنامج الأكاديمي منشورة على الموقع الإلكتروني", type: "branch" },
+          { code: "IJSU8404C", text: "نماذج من وصف المقرر الدراسي منشورة على الموقع الإلكتروني", type: "branch" }
+        ],
+        proposals: [
+          "التأكد من نشر جميع استمارات وصف البرامج الأكاديمية ووصف المقررات لأقسام الفرع على الموقع الإلكتروني الرسمي للجامعة (ijsu.edu.iq) وتوثيق الروابط ولقطات الشاشة.",
+          "إعداد تقرير مقارنة سنوية لمستويات الخريجين والطلبة الأوائل ونسب التخرج والتوظيف للفرع مقارنة بالأعوام السابقة (آخر 2–3 سنوات) ونشر أسماء الأوائل عبر الموقع.",
+          "تنفيذ استبانة متابعة الخريجين وأرباب العمل لإثبات امتلاك الخريجين لنتاجات التعلم فعلياً."
+        ],
+        proTip: "تأكد أن الروابط المنشورة على الموقع تعمل فعلاً وليست روابط معطلة أو لملفات قديمة.",
+        branchTasks: [
+          "التحقق من نشر وفعالية روابط وصف البرامج والمقررات على الموقع",
+          "إعداد مقارنة سنوية لنتائج الخريجين والأوائل لآخر 2–3 سنوات"
+        ]
+      },
+      {
+        id: "IJSU8405",
+        num: "8.4.5",
+        elementId: "E4",
+        pos: { x: 105, y: 445 },
+        text: "يتضمن البرنامج الأكاديمي آليات محددة واضحة ومتنوعة لتقييم الطلبة.",
+        responsible: "اللجنة الامتحانية + التدريسيون + رئاسة القسم",
+        evidence: [
+          { code: "IJSU8405A", text: "نماذج استمارة البرنامج الأكاديمي", type: "branch" },
+          { code: "IJSU8405B", text: "نماذج استمارة وصف المقرر الدراسي", type: "branch" },
+          { code: "IJSU8405C", text: "نظام مسار بولونيا", type: "central" },
+          { code: "IJSU8405D", text: "نماذج من الأسئلة الامتحانية للمقررات الدراسية", type: "branch" },
+          { code: "IJSU8405E", text: "نماذج من مشاريع التخرج", type: "branch" }
+        ],
+        proposals: [
+          "جمع ملف متنوع يثبت تعدد أدوات التقييم وعدم الاقتصار على الامتحان التحريري فقط: (أسئلة امتحانية متنوعة مقالية وموضوعية، تقييم عملي/مختبري، تقارير، سمنارات، مشاريع تخرج، تقييم مسار بولونيا المستمر).",
+          "التأكد من إعلان آليات توزيع الدرجات بوضوح للطلبة في بداية الفصل الدراسي وتطابقها مع المذكور في استمارة وصف المقرر."
+        ],
+        proTip: "نوّع عينات الأسئلة المرفقة لتشمل أسئلة مقالية، اختيار من متعدد، حالات تطبيقية، وامتحانات عملية.",
+        branchTasks: [
+          "تجميع عينات متنوعة من أدوات التقييم (مقالي، موضوعي، عملي، مشاريع)"
+        ]
+      },
+      {
+        id: "IJSU8406",
+        num: "8.4.6",
+        elementId: "E4",
+        pos: { x: 145, y: 340 },
+        text: "يتم تطوير المناهج عن طريق تطوير الامتحانات والأخذ بأحدث التنظيمات المنهجية والعمل بنظام الساعات المعتمدة (المقررات) والتحول إلى المنهج الإلكتروني.",
+        responsible: "لجنة تحديث المناهج + وحدة التعليم الإلكتروني + اللجنة الامتحانية",
+        evidence: [
+          { code: "IJSU8406A", text: "أمر جامعي مرقم (2367) في (9-11-2024) لتشكيل اللجنة المركزية لتطوير وتحديث المناهج الدراسية", type: "central" },
+          { code: "IJSU8406B", text: "أوامر إدارية لتشكيل لجان تحديث المناهج في الكليات", type: "branch" },
+          { code: "IJSU8406C", text: "نماذج استمارة البرنامج الأكاديمي", type: "branch" },
+          { code: "IJSU8406D", text: "نماذج وصف المقرر الدراسي", type: "branch" }
+        ],
+        proposals: [
+          "توثيق خطوات التحول إلى المنهج الإلكتروني (رفع المحاضرات والمصادر الرقمية والاختبارات الإلكترونية على منصة الجامعة وبنك الأسئلة الرقمي).",
+          "توثيق تطبيق نظام مسار بولونيا / الساعات المعتمدة (ECTS) للأقسام المشمولة وتحديث استمارات البرامج والمقررات وفقاً له.",
+          "توثيق آليات تطوير الامتحانات (التصحيح الإلكتروني Bubble Sheet، تنوع المستويات المعرفية، مراجعة الأسئلة من اللجنة العلمية)."
+        ],
+        proTip: "إذا كان الفرع يستخدم التصحيح الإلكتروني أو الامتحانات التقويمية الموحدة، وثّق ذلك فوراً في هذا المؤشر.",
+        branchTasks: [
+          "توثيق التحول للمنهج الإلكتروني وبنك الأسئلة الرقمي والتصحيح الإلكتروني"
+        ]
+      },
+      {
+        id: "IJSU8407",
+        num: "8.4.7",
+        elementId: "E4",
+        pos: { x: 245, y: 270 },
+        text: "يشارك ممثلو الجهات المستفيدة في تصميم المنهج وتطويره.",
+        responsible: "عمادة الفرع + المجلس الاستشاري الصناعي + العلاقات الثقافية",
+        evidence: [
+          { code: "IJSU8407A", text: "أمر جامعي مرقم (2367) في (9-11-2024) لتشكيل اللجنة المركزية لتطوير وتحديث المناهج الدراسية", type: "central" },
+          { code: "IJSU8407B", text: "أمر جامعي مرقم (2098) في (10-11-2025) لتشكيل المجلس الاستشاري الصناعي", type: "central" },
+          { code: "IJSU8407C", text: "كتاب مرقم (182) في (28-1-2025) بيان رأي إلى مؤسسات الدولة كافة", type: "central" },
+          { code: "IJSU8407D", text: "كتاب رسمي بالعدد (183) في (28-1-2025) بيان رأي إلى مؤسسات القطاع الخاص", type: "central" },
+          { code: "IJSU8407E", text: "نماذج اتفاقية توأمة وتعاون مشترك مع جامعات عراقية", type: "branch" }
+        ],
+        proposals: [
+          "مخاطبة دوائر الدولة ومؤسسات القطاع الخاص في محافظة الفرع (استناداً لكتابي الجامعة 182 و 183) لاستطلاع آرائهم حول المهارات المطلوبة في الخريجين وتوثيق إجاباتهم الرسمية!",
+          "دعوة ممثلين عن الجهات المستفيدة (مستشفيات، شركات، نقابات، دوائر حكومية) لحضور اجتماع لجنة تطوير المناهج في الفرع وتوثيق حضورهم وتوصياتهم في المحضر.",
+          "أرشفة نسخ اتفاقيات التوأمة والتعاون المشترك مع الجامعات العراقية المناظرة ومتابعة تفعيل بنود المناهج المشتركة فيها."
+        ],
+        proTip: "الكتاب الصادر وحده لا يكفي—أرفق الردود الواردة من مؤسسات الدولة والقطاع الخاص ومحضر الاستفادة منها.",
+        branchTasks: [
+          "مخاطبة جهات مستفيدة في المحافظة وحفظ ردودها الرسمية",
+          "أرشفة اتفاقيات التوأمة والتعاون المشترك للفرع"
+        ]
+      },
+
+      // ==================== ELEMENT 5 (IJSU8500) ====================
+      {
+        id: "IJSU8501",
+        num: "8.5.1",
+        elementId: "E5",
+        pos: { x: 255, y: 150 },
+        text: "تتأكد المؤسسة التعليمية بصورة منتظمة من أن مخرجات البرنامج الأكاديمي متوافقة مع المعايير العالمية عن طريق الاستعانة بمعايير الأقسام العلمية المناظرة في الجامعات العالمية لتقويم المناهج مع مراعاة ملاءمتها للبيئة العراقية.",
+        responsible: "اللجنة العلمية في القسم + شعبة العلاقات الثقافية + ضمان الجودة",
+        evidence: [
+          { code: "IJSU8501A", text: "تقرير مدى توافق المخرجات الأكاديمية مع المعايير العالمية في كلية العلوم الإدارية والمالية – قسم إدارة الأعمال", type: "central" },
+          { code: "IJSU8501B", text: "تقرير مدى توافق المخرجات الأكاديمية مع المعايير العالمية في كلية الهندسة", type: "central" }
+        ],
+        proposals: [
+          "لكل قسم في الفرع: اختيار قسم مناظر في جامعة عالمية رصينة (مصنفة في QS أو Times) وإعداد 'تقرير مقارنة مرجعية (Benchmarking Report)' يقارن المقررات والمخرجات الأكاديمية مع توضيح مواءمتها للبيئة العراقية.",
+          "اعتماد نموذج تقارير كليتي الإدارة والاقتصاد والهندسة (IJSU8501A و IJSU8501B) كدليل استرشادي لتعميم التجربة على جميع أقسام الفرع.",
+          "توقيع التقرير من اللجنة العلمية ورئيس القسم ورفعه لشعبة ضمان الجودة لتحديثه سنوياً."
+        ],
+        proTip: "إعداد تقرير مقارنة مرجعية من 3 إلى 5 صفحات لكل قسم في الفرع سيحدث فرقاً هائلاً في تقييم هذا المؤشر!",
+        branchTasks: [
+          "إعداد تقرير مقارنة مرجعية (Benchmarking) لكل قسم في الفرع مع جامعة عالمية"
+        ]
+      },
+      {
+        id: "IJSU8502",
+        num: "8.5.2",
+        elementId: "E5",
+        pos: { x: 430, y: 95 },
+        text: "تعقد المؤسسة اتفاقيات مع الأقسام المناظرة في الجامعات العالمية الرصينة لتطوير المناهج واستضافة خبراء المناهج في الجامعات العالمية لمناقشة آليات تقويمها وتطويرها.",
+        responsible: "قسم/وحدة العلاقات الثقافية + عمادة الفرع + رؤساء الأقسام",
+        evidence: [
+          { code: "IJSU8502A", text: "اتفاقية تفاهم بين جامعة الإمام الصادق وجامعة ليفربول جون موريس (Liverpool John Moores University)", type: "central" },
+          { code: "IJSU8502B", text: "مذكرة تفاهم بين جامعة الإمام الصادق وجامعة شهيد بهشتي في الجمهورية الإسلامية الإيرانية بخصوص برنامج ماجستير مشترك في علم النفس السريري", type: "central" },
+          { code: "IJSU8502C", text: "مذكرة تفاهم بين جامعة الإمام الصادق وجامعة العلوم التطبيقية الأردنية / عمان", type: "central" },
+          { code: "IJSU8502D", text: "مذكرة تفاهم بين جامعة الإمام الصادق وجامعة صنواي الماليزية (Sunway University)", type: "central" },
+          { code: "IJSU8502E", text: "كتاب مرقم (2554) في (2-3-2023) دعوة إلى الدكتورة كاميلا إليوت من بريطانيا أستاذة في الأدب الإنجليزي للحضور وإلقاء ندوة في قسم اللغة الإنجليزية – جامعة الإمام الصادق", type: "central" },
+          { code: "IJSU8502F", text: "كتاب رسمي بالعدد (2715) في (23-12-2024) متضمن دعوة الدكتور وحيد صادقي للمشاركة كمتحدث رسمي في المؤتمر الثاني للصحة النفسية", type: "central" }
+        ],
+        proposals: [
+          "تفعيل مذكرات التفاهم المركزية الموقعة (ليفربول جون موريس، صنواي، شهيد بهشتي، العلوم التطبيقية الأردنية) عبر تنفيذ نشاط مشترك واحد على الأقل لكل فرع (ندوة أونلاين، ورشة عمل، مراجعة منهج).",
+          "توجيه دعوات رسمية (حضورية أو عبر الإنترنت Zoom/Teams) لأساتذة وخبراء من جامعات عالمية لمناقشة وتقويم مناهج أقسام الفرع، وتوثيق كتاب الدعوة الرسمي + تقرير الندوة + التوصيات + لقطات/صور.",
+          "التنسيق مع قسم العلاقات الثقافية في رئاسة الجامعة لأرشفة وتوثيق جميع الأنشطة الدولية للفرع ضمن ملف IJSU8502."
+        ],
+        proTip: "استضافة خبير دولي عبر الإنترنت (Webinar) لمدة ساعة لمراجعة منهج قسمكم وتوثيقها بكتاب دعوة وتقرير هي أسرع وأقوى خطوة عملية للفروع.",
+        branchTasks: [
+          "تنظيم ندوة/ورشة أونلاين (Webinar) مع خبير دولي لمناقشة منهج القسم وتوثيقها"
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE PER BRANCH
+    // =========================================================================
+    let currentBranch = localStorage.getItem("ijsu8_active_branch") || "baghdad";
+    let currentView = "network";
+    let currentSlideIndex = 0;
+    let activeDrawerIndicatorId = null;
+    let activeDrawerTab = "evidence";
+    let focusedElementId = null;
+    let highlightedIndicatorId = null;
+
+    // Network pan & zoom state
+    let netScale = 1;
+    let netX = 0;
+    let netY = 0;
+    let isPanning = false;
+    let panStartX = 0;
+    let panStartY = 0;
+
+    // Build slides array (1 Cover + 5 Element Intros + 21 Indicators = 27 Slides)
+    const SLIDES = [{ type: "cover" }];
+    ELEMENTS.forEach(el => {
+      SLIDES.push({ type: "element", element: el });
+      INDICATORS.filter(ind => ind.elementId === el.id).forEach(ind => {
+        SLIDES.push({ type: "indicator", element: el, indicator: ind });
+      });
+    });
+
+    function getStorageKey(branchId) {
+      return `ijsu8_data_${branchId}`;
+    }
+
+    function loadBranchData(branchId) {
+      try {
+        const raw = localStorage.getItem(getStorageKey(branchId));
+        return raw ? JSON.parse(raw) : { checks: {}, notes: {} };
+      } catch (e) {
+        return { checks: {}, notes: {} };
+      }
+    }
+
+    function saveBranchData(branchId, data) {
+      try {
+        localStorage.setItem(getStorageKey(branchId), JSON.stringify(data));
+      } catch (e) {
+        console.error("Failed to save branch data", e);
+      }
+    }
+
+    let branchData = loadBranchData(currentBranch);
+
+    // Helper: get all checklist item IDs for an indicator (official evidence + branch practical tasks)
+    function getIndicatorCheckIds(ind) {
+      const ids = ind.evidence.map(ev => ev.code);
+      (ind.branchTasks || []).forEach((_, idx) => ids.push(`${ind.id}_TASK_${idx}`));
+      return ids;
+    }
+
+    function getIndicatorProgress(ind) {
+      const ids = getIndicatorCheckIds(ind);
+      const total = ids.length;
+      const done = ids.filter(id => branchData.checks[id]).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      return { done, total, pct };
+    }
+
+    function getElementProgress(elementId) {
+      const inds = INDICATORS.filter(i => i.elementId === elementId);
+      let done = 0, total = 0, completedInds = 0;
+      inds.forEach(ind => {
+        const p = getIndicatorProgress(ind);
+        done += p.done;
+        total += p.total;
+        if (p.pct === 100) completedInds++;
+      });
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      return { done, total, pct, completedInds, totalInds: inds.length };
+    }
+
+    function getOverallProgress() {
+      let done = 0, total = 0, completedInds = 0;
+      INDICATORS.forEach(ind => {
+        const p = getIndicatorProgress(ind);
+        done += p.done;
+        total += p.total;
+        if (p.pct === 100) completedInds++;
+      });
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      return { done, total, pct, completedInds, totalInds: INDICATORS.length };
+    }
+
+    // =========================================================================
+    // 3. UI INITIALIZATION & GLOBAL UPDATES
+    // =========================================================================
+    function initApp() {
+      document.getElementById("branch-select").value = currentBranch;
+
+      // Populate dashboard element filter
+      const elFilter = document.getElementById("dashboard-element-filter");
+      ELEMENTS.forEach(el => {
+        const opt = document.createElement("option");
+        opt.value = el.id;
+        opt.textContent = `${el.title} (${el.code})`;
+        elFilter.appendChild(opt);
+      });
+
+      setupNetworkPanZoom();
+      setupKeyboardShortcuts();
+      switchView("network");
+      refreshAllUI();
+    }
+
+    function refreshAllUI() {
+      updateHUD();
+      renderNetworkPills();
+      renderNetworkGraph();
+      if (currentView === "presentation") renderPresentationSlide();
+      if (currentView === "dashboard") renderDashboard();
+      if (activeDrawerIndicatorId) renderDrawerContent(activeDrawerIndicatorId);
+      if (focusedElementId) showElementOverviewCard(focusedElementId);
+    }
+
+    function updateHUD() {
+      const overall = getOverallProgress();
+      const ring = document.getElementById("hud-ring");
+      const circumference = 94.25;
+      ring.style.strokeDashoffset = circumference - (overall.pct / 100) * circumference;
+      ring.setAttribute("stroke", overall.pct === 100 ? "#10B981" : overall.pct > 0 ? "#F59E0B" : "#64748B");
+
+      document.getElementById("hud-percent").textContent = `${overall.pct}%`;
+      document.getElementById("hud-indicators-done").textContent = overall.completedInds;
+      document.getElementById("hud-checks-done").textContent = overall.done;
+      document.getElementById("hud-checks-total").textContent = overall.total;
+    }
+
+    function changeBranch(branchId) {
+      currentBranch = branchId;
+      localStorage.setItem("ijsu8_active_branch", branchId);
+      branchData = loadBranchData(currentBranch);
+      refreshAllUI();
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle("dark");
+      renderNetworkGraph();
+    }
+
+    function switchView(viewName) {
+      currentView = viewName;
+      ["network", "presentation", "dashboard"].forEach(v => {
+        const sec = document.getElementById(`view-${v}`);
+        const tab = document.getElementById(`tab-${v}`);
+        if (v === viewName) {
+          sec.classList.remove("hidden");
+          tab.classList.add("bg-white", "dark:bg-slate-800", "text-cyan-600", "dark:text-cyan-400", "shadow-sm");
+          tab.classList.remove("text-slate-600", "dark:text-slate-400");
+        } else {
+          sec.classList.add("hidden");
+          tab.classList.remove("bg-white", "dark:bg-slate-800", "text-cyan-600", "dark:text-cyan-400", "shadow-sm");
+          tab.classList.add("text-slate-600", "dark:text-slate-400");
+        }
+      });
+      if (viewName === "presentation") renderPresentationSlide();
+      if (viewName === "dashboard") renderDashboard();
+    }
+
+    // =========================================================================
+    // 4. VIEW 1: INTERACTIVE CONNECTIVITY NETWORK (SVG)
+    // =========================================================================
+    function renderNetworkPills() {
+      const container = document.getElementById("network-element-pills");
+      let html = `
+        <button onclick="focusElement(null)" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${!focusedElementId ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-transparent shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700'}">
+          الكل (21 مؤشر)
+        </button>
+      `;
+      ELEMENTS.forEach(el => {
+        const ep = getElementProgress(el.id);
+        const isActive = focusedElementId === el.id;
+        html += `
+          <button onclick="focusElement('${el.id}')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border flex items-center gap-1.5 transition-all ${isActive ? 'text-white shadow-md border-transparent' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700'}" style="${isActive ? `background:${el.color}` : ''}">
+            <span class="w-2 h-2 rounded-full" style="background:${isActive ? '#fff' : el.color}"></span>
+            <span>ع${el.num}: ${el.shortTitle}</span>
+            <span class="text-[10px] opacity-80">(${ep.pct}%)</span>
+          </button>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderNetworkGraph() {
+      const isDark = document.documentElement.classList.contains("dark");
+      const edgesG = document.getElementById("network-edges");
+      const nodesG = document.getElementById("network-nodes");
+      const center = { x: 700, y: 455 };
+      const overall = getOverallProgress();
+
+      let edgesHTML = "";
+      let nodesHTML = "";
+
+      // 1. Edges: Center -> Elements
+      ELEMENTS.forEach(el => {
+        const isDimmed = focusedElementId && focusedElementId !== el.id;
+        const opacity = isDimmed ? 0.15 : 0.75;
+        const mx = (center.x + el.pos.x) / 2;
+        const my = (center.y + el.pos.y) / 2 - 25;
+        edgesHTML += `
+          <path d="M ${center.x} ${center.y} Q ${mx} ${my} ${el.pos.x} ${el.pos.y}"
+            fill="none" stroke="${el.color}" stroke-width="${focusedElementId === el.id ? 4 : 2.5}"
+            opacity="${opacity}" class="${focusedElementId === el.id ? 'edge-highlight' : 'edge-animated'}" />
+        `;
+      });
+
+      // 2. Edges: Elements -> Indicators
+      INDICATORS.forEach(ind => {
+        const el = ELEMENTS.find(e => e.id === ind.elementId);
+        const isHighlighted = highlightedIndicatorId === ind.id;
+        const isDimmed = (focusedElementId && focusedElementId !== el.id) || (highlightedIndicatorId && !isHighlighted);
+        const opacity = isHighlighted ? 1 : isDimmed ? 0.12 : 0.55;
+        const p = getIndicatorProgress(ind);
+        const strokeColor = p.pct === 100 ? "#10B981" : el.color;
+        const mx = (el.pos.x + ind.pos.x) / 2;
+        const my = (el.pos.y + ind.pos.y) / 2;
+
+        edgesHTML += `
+          <path d="M ${el.pos.x} ${el.pos.y} Q ${mx} ${my} ${ind.pos.x} ${ind.pos.y}"
+            fill="none" stroke="${strokeColor}" stroke-width="${isHighlighted ? 3.5 : 1.8}"
+            opacity="${opacity}" class="${isHighlighted ? 'edge-highlight' : ''}" />
+        `;
+      });
+
+      // 3. Center Master Node
+      const centerCirc = 2 * Math.PI * 74;
+      const centerOffset = centerCirc - (overall.pct / 100) * centerCirc;
+      const nodeBg = isDark ? "#0F172A" : "#FFFFFF";
+      const textMain = isDark ? "#F8FAFC" : "#0F172A";
+      const textSub = isDark ? "#94A3B8" : "#475569";
+
+      nodesHTML += `
+        <g class="svg-node" onclick="focusElement(null)" transform="translate(${center.x}, ${center.y})">
+          <circle r="86" fill="#F59E0B" opacity="0.1" class="node-halo" />
+          <circle r="74" fill="${nodeBg}" stroke="${isDark ? '#334155' : '#CBD5E1'}" stroke-width="5" />
+          <circle r="74" fill="none" stroke="${overall.pct === 100 ? '#10B981' : '#F59E0B'}" stroke-width="5"
+            stroke-linecap="round" stroke-dasharray="${centerCirc}" stroke-dashoffset="${centerOffset}"
+            transform="rotate(-90)" filter="url(#glow-soft)" />
+          <text y="-22" text-anchor="middle" fill="#F59E0B" font-size="12" font-weight="800">IJSU8000</text>
+          <text y="0" text-anchor="middle" fill="${textMain}" font-size="16" font-weight="900">المعيار الثامن</text>
+          <text y="20" text-anchor="middle" fill="${textSub}" font-size="13" font-weight="700">المناهج</text>
+          <rect x="-26" y="30" width="52" height="20" rx="10" fill="${overall.pct === 100 ? '#10B981' : '#F59E0B'}" />
+          <text y="44" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="900">${overall.pct}%</text>
+        </g>
+      `;
+
+      // 4. Inner Ring: 5 Element Nodes
+      ELEMENTS.forEach(el => {
+        const ep = getElementProgress(el.id);
+        const isDimmed = focusedElementId && focusedElementId !== el.id;
+        const opacity = isDimmed ? 0.25 : 1;
+        const circ = 2 * Math.PI * 48;
+        const offset = circ - (ep.pct / 100) * circ;
+
+        nodesHTML += `
+          <g class="svg-node" opacity="${opacity}" onclick="focusElement('${el.id}')" transform="translate(${el.pos.x}, ${el.pos.y})">
+            <circle r="58" fill="${el.color}" opacity="0.14" class="node-halo" />
+            <circle r="48" fill="${nodeBg}" stroke="${isDark ? '#1E293B' : '#E2E8F0'}" stroke-width="4" />
+            <circle r="48" fill="none" stroke="${el.color}" stroke-width="4" stroke-linecap="round"
+              stroke-dasharray="${circ}" stroke-dashoffset="${offset}" transform="rotate(-90)" />
+            <text y="-16" text-anchor="middle" fill="${el.color}" font-size="10" font-weight="800">${el.code}</text>
+            <text y="2" text-anchor="middle" fill="${textMain}" font-size="12.5" font-weight="800">${el.shortTitle}</text>
+            <text y="19" text-anchor="middle" fill="${textSub}" font-size="10" font-weight="700">${ep.completedInds}/${ep.totalInds} مؤشر</text>
+            <rect x="-20" y="27" width="40" height="16" rx="8" fill="${el.color}" />
+            <text y="38.5" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">${ep.pct}%</text>
+          </g>
+        `;
+      });
+
+      // 5. Outer Ring: 21 Indicator Nodes
+      INDICATORS.forEach(ind => {
+        const el = ELEMENTS.find(e => e.id === ind.elementId);
+        const p = getIndicatorProgress(ind);
+        const isHighlighted = highlightedIndicatorId === ind.id;
+        const isDimmed = (focusedElementId && focusedElementId !== el.id) || (highlightedIndicatorId && !isHighlighted);
+        const opacity = isDimmed ? 0.2 : 1;
+
+        let ringColor = isDark ? "#475569" : "#94A3B8";
+        let fillBg = nodeBg;
+        let badgeBg = isDark ? "#1E293B" : "#F1F5F9";
+        let badgeText = textSub;
+        let filterAttr = "";
+
+        if (p.pct === 100) {
+          ringColor = "#10B981";
+          fillBg = isDark ? "#064E3B" : "#ECFDF5";
+          badgeBg = "#10B981";
+          badgeText = "#FFFFFF";
+          filterAttr = 'filter="url(#glow-emerald)"';
+        } else if (p.pct > 0) {
+          ringColor = "#F59E0B";
+          badgeBg = "#F59E0B";
+          badgeText = "#FFFFFF";
+        }
+
+        nodesHTML += `
+          <g class="svg-node" opacity="${opacity}"
+            onclick="openIndicatorDrawer('${ind.id}')"
+            onmouseenter="showNodeTooltip(event, '${ind.id}')"
+            onmousemove="moveNodeTooltip(event)"
+            onmouseleave="hideNodeTooltip()"
+            transform="translate(${ind.pos.x}, ${ind.pos.y})">
+            <circle r="${isHighlighted ? 37 : 33}" fill="${ringColor}" opacity="${isHighlighted ? 0.35 : 0.12}" class="node-halo" />
+            <circle r="28" fill="${fillBg}" stroke="${ringColor}" stroke-width="${isHighlighted ? 3.5 : 2.5}" ${filterAttr} />
+            <text y="-4" text-anchor="middle" fill="${textMain}" font-size="11.5" font-weight="900">${ind.num}</text>
+            <text y="9" text-anchor="middle" fill="${textSub}" font-size="8.5" font-weight="700">${ind.id}</text>
+            ${p.pct === 100
+              ? `<circle cx="20" cy="-20" r="9" fill="#10B981" stroke="${nodeBg}" stroke-width="2" />
+                 <path d="M16 -20 l3 3 l5 -6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`
+              : `<rect x="-15" y="16" width="30" height="13" rx="6.5" fill="${badgeBg}" />
+                 <text y="25.5" text-anchor="middle" fill="${badgeText}" font-size="8.5" font-weight="800">${p.pct}%</text>`
+            }
+          </g>
+        `;
+      });
+
+      edgesG.innerHTML = edgesHTML;
+      nodesG.innerHTML = nodesHTML;
+      applyNetworkTransform();
+    }
+
+    function applyNetworkTransform() {
+      const vp = document.getElementById("network-viewport");
+      vp.setAttribute("transform", `translate(${netX}, ${netY}) scale(${netScale})`);
+    }
+
+    function zoomNetwork(factor) {
+      netScale = Math.max(0.55, Math.min(2.4, netScale * factor));
+      applyNetworkTransform();
+    }
+
+    function resetNetworkView() {
+      focusedElementId = null;
+      highlightedIndicatorId = null;
+      netScale = 1;
+      netX = 0;
+      netY = 0;
+      document.getElementById("element-overview-card").classList.add("hidden");
+      renderNetworkPills();
+      renderNetworkGraph();
+    }
+
+    function focusElement(elementId) {
+      focusedElementId = elementId;
+      highlightedIndicatorId = null;
+      if (!elementId) {
+        resetNetworkView();
+        return;
+      }
+      const el = ELEMENTS.find(e => e.id === elementId);
+      if (el) {
+        netScale = 1.32;
+        netX = 700 - el.pos.x * netScale;
+        netY = 475 - el.pos.y * netScale;
+        showElementOverviewCard(elementId);
+      }
+      renderNetworkPills();
+      renderNetworkGraph();
+    }
+
+    function showElementOverviewCard(elementId) {
+      const el = ELEMENTS.find(e => e.id === elementId);
+      if (!el) return;
+      const ep = getElementProgress(elementId);
+      const inds = INDICATORS.filter(i => i.elementId === elementId);
+      const card = document.getElementById("element-overview-card");
+      card.classList.remove("hidden");
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div>
+            <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full text-white" style="background:${el.color}">${el.code}</span>
+            <h3 class="font-extrabold text-sm mt-1 text-slate-900 dark:text-white">${el.title}</h3>
+          </div>
+          <button onclick="focusElement(null)" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">${el.goal}</p>
+        <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+          <span>نسبة الإنجاز</span>
+          <span style="color:${el.color}">${ep.pct}% (${ep.completedInds}/${ep.totalInds} مؤشر)</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mb-3">
+          <div class="h-full rounded-full transition-all duration-300" style="width:${ep.pct}%; background:${el.color}"></div>
+        </div>
+        <div class="space-y-1.5 max-h-48 overflow-y-auto">
+          ${inds.map(ind => {
+            const p = getIndicatorProgress(ind);
+            return `
+              <button onclick="openIndicatorDrawer('${ind.id}')" class="w-full text-right px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-between gap-2 transition-colors">
+                <div class="truncate">
+                  <span class="text-xs font-extrabold text-slate-900 dark:text-white">${ind.num}</span>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400 mr-1">${ind.id}</span>
+                </div>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${p.pct === 100 ? 'bg-emerald-500/20 text-emerald-500' : p.pct > 0 ? 'bg-amber-500/20 text-amber-500' : 'bg-slate-200 dark:bg-slate-700 text-slate-500'}">${p.pct}%</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function showNodeTooltip(evt, indId) {
+      const ind = INDICATORS.find(i => i.id === indId);
+      if (!ind) return;
+      const p = getIndicatorProgress(ind);
+      const tip = document.getElementById("network-tooltip");
+      tip.innerHTML = `
+        <div class="flex items-center justify-between gap-3 mb-1">
+          <span class="font-extrabold text-amber-400">المؤشر ${ind.num} (${ind.id})</span>
+          <span class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] font-bold">${p.pct}%</span>
+        </div>
+        <p class="text-slate-200 leading-relaxed mb-1.5">${ind.text}</p>
+        <div class="text-[10px] text-cyan-400 font-bold">الأدلة الرسمية: ${ind.evidence.length} | اضغط لفتح التشيك ليست</div>
+      `;
+      tip.classList.remove("hidden");
+      moveNodeTooltip(evt);
+    }
+
+    function moveNodeTooltip(evt) {
+      const tip = document.getElementById("network-tooltip");
+      tip.style.left = Math.min(window.innerWidth - 330, evt.clientX + 16) + "px";
+      tip.style.top = Math.min(window.innerHeight - 150, evt.clientY + 16) + "px";
+    }
+
+    function hideNodeTooltip() {
+      document.getElementById("network-tooltip").classList.add("hidden");
+    }
+
+    function setupNetworkPanZoom() {
+      const container = document.getElementById("network-container");
+      container.addEventListener("wheel", e => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.1 : 0.9;
+        zoomNetwork(factor);
+      }, { passive: false });
+
+      container.addEventListener("mousedown", e => {
+        if (e.target.closest(".svg-node")) return;
+        isPanning = true;
+        panStartX = e.clientX - netX;
+        panStartY = e.clientY - netY;
+      });
+      window.addEventListener("mousemove", e => {
+        if (!isPanning) return;
+        netX = e.clientX - panStartX;
+        netY = e.clientY - panStartY;
+        applyNetworkTransform();
+      });
+      window.addEventListener("mouseup", () => { isPanning = false; });
+    }
+
+    function handleNetworkSearch(query) {
+      const box = document.getElementById("network-search-results");
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        box.classList.add("hidden");
+        highlightedIndicatorId = null;
+        renderNetworkGraph();
+        return;
+      }
+      const matches = INDICATORS.filter(ind =>
+        ind.id.toLowerCase().includes(q) ||
+        ind.num.includes(q) ||
+        ind.text.toLowerCase().includes(q) ||
+        ind.responsible.toLowerCase().includes(q) ||
+        ind.evidence.some(ev => ev.code.toLowerCase().includes(q) || ev.text.toLowerCase().includes(q))
+      );
+      if (matches.length === 0) {
+        box.innerHTML = `<div class="p-3 text-xs text-slate-500 text-center">لا توجد نتائج مطابقة</div>`;
+      } else {
+        box.innerHTML = matches.map(ind => `
+          <button onclick="jumpToIndicatorFromSearch('${ind.id}')" class="w-full text-right p-2.5 hover:bg-slate-100 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0 transition-colors">
+            <div class="text-xs font-extrabold text-cyan-600 dark:text-cyan-400">${ind.num} — ${ind.id}</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-300 line-clamp-1">${ind.text}</div>
+          </button>
+        `).join("");
+      }
+      box.classList.remove("hidden");
+    }
+
+    function jumpToIndicatorFromSearch(indId) {
+      document.getElementById("network-search-results").classList.add("hidden");
+      highlightedIndicatorId = indId;
+      const ind = INDICATORS.find(i => i.id === indId);
+      if (ind) {
+        focusedElementId = ind.elementId;
+        netScale = 1.35;
+        netX = 700 - ind.pos.x * netScale;
+        netY = 475 - ind.pos.y * netScale;
+        renderNetworkPills();
+        renderNetworkGraph();
+        openIndicatorDrawer(indId);
+      }
+    }
+
+    // =========================================================================
+    // 5. VIEW 2: MEETING PRESENTATION MODE (27 SLIDES)
+    // =========================================================================
+    function renderPresentationSlide() {
+      const stage = document.getElementById("presentation-stage");
+      const slide = SLIDES[currentSlideIndex];
+      document.getElementById("slide-counter").textContent = `${currentSlideIndex + 1} / ${SLIDES.length}`;
+
+      // Render jump pills
+      const jumpContainer = document.getElementById("presentation-jump-pills");
+      let jumpHTML = `<button onclick="goToSlide(0)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${currentSlideIndex === 0 ? 'bg-amber-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">الغلاف</button>`;
+      ELEMENTS.forEach(el => {
+        const idx = SLIDES.findIndex(s => s.type === "element" && s.element.id === el.id);
+        const isInside = slide.element && slide.element.id === el.id;
+        jumpHTML += `<button onclick="goToSlide(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${isInside ? 'text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}" style="${isInside ? `background:${el.color}` : ''}">ع${el.num}: ${el.shortTitle}</button>`;
+      });
+      jumpContainer.innerHTML = jumpHTML;
+
+      if (slide.type === "cover") {
+        const overall = getOverallProgress();
+        stage.innerHTML = `
+          <div class="my-auto text-center space-y-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-extrabold">
+              جامعة الإمام جعفر الصادق (ع) • الاعتماد المؤسسي • ${BRANCHES[currentBranch]}
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white leading-tight">
+              المعيار الثامن: <span class="text-transparent bg-clip-text bg-gradient-to-l from-amber-400 to-cyan-400">المناهج (IJSU8000)</span>
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+              خارطة طريق تنفيذية تفاعلية لفروع الجامعة لتوضيح العناصر والمؤشرات والأدلة الرسمية المطلوبة وخطوات الإنجاز العملية.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto pt-2">
+              <div class="p-5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                <div class="text-3xl font-black text-cyan-500">5</div>
+                <div class="text-sm font-bold mt-1">عناصر رئيسية</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">IJSU8100 – IJSU8500</div>
+              </div>
+              <div class="p-5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                <div class="text-3xl font-black text-amber-500">21</div>
+                <div class="text-sm font-bold mt-1">مؤشر أداء رسمي</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">مكتمل حالياً: ${overall.completedInds} / 21</div>
+              </div>
+              <div class="p-5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                <div class="text-3xl font-black text-emerald-500">95</div>
+                <div class="text-sm font-bold mt-1">دليل رسمي موثق</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">جاهزية الفرع: ${overall.pct}%</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-4">
+              ${ELEMENTS.map(el => {
+                const idx = SLIDES.findIndex(s => s.type === "element" && s.element.id === el.id);
+                return `
+                  <button onclick="goToSlide(${idx})" class="p-3 rounded-2xl border border-slate-200 dark:border-slate-700 hover:scale-[1.02] transition-all text-right bg-slate-50 dark:bg-slate-800/60">
+                    <div class="w-2.5 h-2.5 rounded-full mb-2" style="background:${el.color}"></div>
+                    <div class="text-xs font-extrabold">${el.shortTitle}</div>
+                    <div class="text-[10px] text-slate-500">${el.code}</div>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      } else if (slide.type === "element") {
+        const el = slide.element;
+        const ep = getElementProgress(el.id);
+        const inds = INDICATORS.filter(i => i.elementId === el.id);
+        stage.innerHTML = `
+          <div class="space-y-6 my-auto">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+              <div>
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold text-white" style="background:${el.color}">${el.code}</span>
+                <h2 class="text-2xl sm:text-4xl font-black mt-2 text-slate-900 dark:text-white">${el.title}</h2>
+              </div>
+              <div class="text-left">
+                <div class="text-2xl font-black" style="color:${el.color}">${ep.pct}%</div>
+                <div class="text-xs text-slate-500">${ep.completedInds} من ${ep.totalInds} مؤشر مكتمل</div>
+              </div>
+            </div>
+            <p class="text-base text-slate-600 dark:text-slate-300 leading-relaxed">${el.goal}</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${inds.map(ind => {
+                const sIdx = SLIDES.findIndex(s => s.type === "indicator" && s.indicator.id === ind.id);
+                const p = getIndicatorProgress(ind);
+                return `
+                  <button onclick="goToSlide(${sIdx})" class="text-right p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 transition-all flex items-start justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-2 mb-1">
+                        <span class="text-xs font-black px-2 py-0.5 rounded-lg text-white" style="background:${el.color}">${ind.num}</span>
+                        <span class="text-xs font-bold text-slate-500">${ind.id}</span>
+                      </div>
+                      <p class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 line-clamp-2">${ind.text}</p>
+                    </div>
+                    <span class="shrink-0 text-xs font-extrabold px-2 py-1 rounded-lg ${p.pct === 100 ? 'bg-emerald-500/20 text-emerald-500' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}">${p.pct}%</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      } else if (slide.type === "indicator") {
+        const el = slide.element;
+        const ind = slide.indicator;
+        const p = getIndicatorProgress(ind);
+        stage.innerHTML = `
+          <div class="space-y-5">
+            <!-- Header -->
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+              <div class="space-y-1.5 max-w-3xl">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold text-white" style="background:${el.color}">${el.title}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200">المؤشر ${ind.num} (${ind.id})</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">الجهة: ${ind.responsible}</span>
+                </div>
+                <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white leading-snug">${ind.text}</h2>
+              </div>
+              <button onclick="openIndicatorDrawer('${ind.id}', 'checklist')" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-600/20 flex items-center gap-2 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+                <span>فتح قائمة التحقق (${p.pct}%)</span>
+              </button>
+            </div>
+
+            <!-- 2-Column Executive Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <!-- Column 1: Official Evidence -->
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 space-y-3">
+                <h3 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
+                  المطلوب والأدلة الرسمية الموثقة (${ind.evidence.length})
+                </h3>
+                <ul class="space-y-2 max-h-[300px] overflow-y-auto pl-1">
+                  ${ind.evidence.map(ev => {
+                    const checked = branchData.checks[ev.code];
+                    return `
+                      <li class="text-xs sm:text-sm p-2.5 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700/70 flex items-start gap-2">
+                        <span class="shrink-0 font-mono text-[11px] font-extrabold px-1.5 py-0.5 rounded ${checked ? 'bg-emerald-500/20 text-emerald-500' : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${ev.code}</span>
+                        <span class="text-slate-700 dark:text-slate-200 leading-relaxed">${ev.text}</span>
+                      </li>
+                    `;
+                  }).join("")}
+                </ul>
+              </div>
+
+              <!-- Column 2: Action Proposals & Pro-Tip -->
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 space-y-3 flex flex-col justify-between">
+                <div class="space-y-3">
+                  <h3 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                    ماذا أقترح عليكم أن تفعلوا في الفرع؟
+                  </h3>
+                  <ol class="space-y-2.5">
+                    ${ind.proposals.map((prop, idx) => `
+                      <li class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 flex items-start gap-2.5 leading-relaxed">
+                        <span class="shrink-0 w-5 h-5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-400 text-[11px] font-black flex items-center justify-center mt-0.5">${idx + 1}</span>
+                        <span>${prop}</span>
+                      </li>
+                    `).join("")}
+                  </ol>
+                </div>
+                <div class="mt-3 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
+                  <strong class="font-extrabold">نصيحة للجنة الاعتماد:</strong> ${ind.proTip}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlideIndex < SLIDES.length - 1) {
+        currentSlideIndex++;
+        renderPresentationSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlideIndex > 0) {
+        currentSlideIndex--;
+        renderPresentationSlide();
+      }
+    }
+
+    function goToSlide(idx) {
+      currentSlideIndex = Math.max(0, Math.min(SLIDES.length - 1, idx));
+      renderPresentationSlide();
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function setupKeyboardShortcuts() {
+      window.addEventListener("keydown", e => {
+        if (currentView !== "presentation" || activeDrawerIndicatorId) return;
+        if (e.key === "ArrowLeft") nextSlide(); // RTL: Left arrow goes Next
+        if (e.key === "ArrowRight") prevSlide(); // RTL: Right arrow goes Prev
+      });
+    }
+
+    // =========================================================================
+    // 6. VIEW 3: MATRIX & FILTERABLE DASHBOARD
+    // =========================================================================
+    function renderDashboard() {
+      const overall = getOverallProgress();
+      const notStarted = INDICATORS.filter(i => getIndicatorProgress(i).pct === 0).length;
+      const inProgress = INDICATORS.filter(i => { const p = getIndicatorProgress(i).pct; return p > 0 && p < 100; }).length;
+
+      document.getElementById("dashboard-stats").innerHTML = `
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div class="text-xs text-slate-500 font-bold">نسبة جاهزية ${BRANCHES[currentBranch]}</div>
+          <div class="text-2xl font-black text-cyan-500 mt-1">${overall.pct}%</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">${overall.done} من ${overall.total} بند تحقق</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div class="text-xs text-slate-500 font-bold">مؤشرات مكتملة (100%)</div>
+          <div class="text-2xl font-black text-emerald-500 mt-1">${overall.completedInds} / 21</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div class="text-xs text-slate-500 font-bold">قيد الإنجاز</div>
+          <div class="text-2xl font-black text-amber-500 mt-1">${inProgress}</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div class="text-xs text-slate-500 font-bold">لم تبدأ بعد</div>
+          <div class="text-2xl font-black text-slate-500 mt-1">${notStarted}</div>
+        </div>
+      `;
+
+      const q = (document.getElementById("dashboard-search").value || "").trim().toLowerCase();
+      const elFilter = document.getElementById("dashboard-element-filter").value;
+      const statusFilter = document.getElementById("dashboard-status-filter").value;
+
+      const grid = document.getElementById("dashboard-grid");
+      let html = "";
+
+      ELEMENTS.forEach(el => {
+        if (elFilter !== "all" && elFilter !== el.id) return;
+        const inds = INDICATORS.filter(ind => {
+          if (ind.elementId !== el.id) return false;
+          const p = getIndicatorProgress(ind);
+          if (statusFilter === "completed" && p.pct !== 100) return false;
+          if (statusFilter === "inprogress" && (p.pct === 0 || p.pct === 100)) return false;
+          if (statusFilter === "notstarted" && p.pct !== 0) return false;
+          if (q) {
+            const hay = `${ind.id} ${ind.num} ${ind.text} ${ind.responsible} ${ind.evidence.map(e => e.code + ' ' + e.text).join(' ')}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+        if (inds.length === 0) return;
+
+        const ep = getElementProgress(el.id);
+        html += `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full" style="background:${el.color}"></span>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">${el.title}</h3>
+                <span class="text-xs font-bold text-slate-500">(${el.code})</span>
+              </div>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800" style="color:${el.color}">${ep.pct}% مكتمل</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+              ${inds.map(ind => {
+                const p = getIndicatorProgress(ind);
+                const statusBadge = p.pct === 100
+                  ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-500">مكتمل</span>`
+                  : p.pct > 0
+                  ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-500">قيد الإنجاز</span>`
+                  : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-500">لم يبدأ</span>`;
+                return `
+                  <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 transition-all flex flex-col justify-between gap-3 shadow-sm">
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                          <span class="px-2 py-0.5 rounded-lg text-xs font-black text-white" style="background:${el.color}">${ind.num}</span>
+                          <span class="text-xs font-mono font-bold text-slate-500">${ind.id}</span>
+                        </div>
+                        ${statusBadge}
+                      </div>
+                      <p class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 leading-relaxed">${ind.text}</p>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400">
+                        <strong>الجهة:</strong> ${ind.responsible}
+                      </div>
+                    </div>
+                    <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                      <div class="flex items-center justify-between text-[11px] font-bold">
+                        <span class="text-slate-500">الأدلة الرسمية: ${ind.evidence.length}</span>
+                        <span>${p.done} / ${p.total} (${p.pct}%)</span>
+                      </div>
+                      <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                        <div class="h-full rounded-full transition-all" style="width:${p.pct}%; background:${p.pct === 100 ? '#10B981' : el.color}"></div>
+                      </div>
+                      <button onclick="openIndicatorDrawer('${ind.id}')" class="w-full mt-1 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-cyan-600 hover:text-white text-xs font-extrabold transition-colors">
+                        عرض التفاصيل والتشيك ليست
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      });
+
+      grid.innerHTML = html || `<div class="text-center py-12 text-slate-500 font-bold">لا توجد مؤشرات مطابقة لمعايير البحث أو التصفية.</div>`;
+    }
+
+    // =========================================================================
+    // 7. INDICATOR DETAIL & CHECKLIST SLIDE-OVER DRAWER
+    // =========================================================================
+    function openIndicatorDrawer(indId, defaultTab = "evidence") {
+      activeDrawerIndicatorId = indId;
+      activeDrawerTab = defaultTab;
+      highlightedIndicatorId = indId;
+      renderNetworkGraph();
+      renderDrawerContent(indId);
+
+      document.getElementById("drawer-backdrop").classList.remove("hidden");
+      const drawer = document.getElementById("indicator-drawer");
+      drawer.classList.remove("-translate-x-full");
+      drawer.classList.add("translate-x-0");
+    }
+
+    function closeDrawer() {
+      activeDrawerIndicatorId = null;
+      highlightedIndicatorId = null;
+      const drawer = document.getElementById("indicator-drawer");
+      drawer.classList.add("-translate-x-full");
+      drawer.classList.remove("translate-x-0");
+      document.getElementById("drawer-backdrop").classList.add("hidden");
+      renderNetworkGraph();
+    }
+
+    function switchDrawerTab(tabName) {
+      activeDrawerTab = tabName;
+      if (activeDrawerIndicatorId) renderDrawerContent(activeDrawerIndicatorId);
+    }
+
+    function renderDrawerContent(indId) {
+      const ind = INDICATORS.find(i => i.id === indId);
+      if (!ind) return;
+      const el = ELEMENTS.find(e => e.id === ind.elementId);
+      const p = getIndicatorProgress(ind);
+
+      // Header
+      document.getElementById("drawer-header").innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold text-white" style="background:${el.color}">${el.title}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200">المؤشر ${ind.num} • ${ind.id}</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-snug">${ind.text}</h3>
+          </div>
+          <button onclick="closeDrawer()" class="p-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="mt-3 flex items-center justify-between gap-3 text-xs">
+          <span class="font-bold text-slate-600 dark:text-slate-400">تقدم الإنجاز (${BRANCHES[currentBranch]}):</span>
+          <span class="font-black ${p.pct === 100 ? 'text-emerald-500' : 'text-amber-500'}">${p.done} / ${p.total} (${p.pct}%)</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mt-1.5">
+          <div class="h-full rounded-full transition-all duration-300" style="width:${p.pct}%; background:${p.pct === 100 ? '#10B981' : el.color}"></div>
+        </div>
+      `;
+
+      // Tabs styling
+      ["evidence", "proposal", "checklist"].forEach(t => {
+        const btn = document.getElementById(`dtab-${t}`);
+        if (t === activeDrawerTab) {
+          btn.classList.add("border-cyan-500", "text-cyan-600", "dark:text-cyan-400");
+          btn.classList.remove("border-transparent", "text-slate-500");
+        } else {
+          btn.classList.remove("border-cyan-500", "text-cyan-600", "dark:text-cyan-400");
+          btn.classList.add("border-transparent", "text-slate-500");
+        }
+      });
+
+      const body = document.getElementById("drawer-body");
+
+      if (activeDrawerTab === "evidence") {
+        body.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/25 text-xs sm:text-sm">
+            <span class="font-extrabold text-cyan-700 dark:text-cyan-400">الجهة المعنية بالتنفيذ في الفرع:</span>
+            <span class="font-bold text-slate-800 dark:text-slate-200 mr-1">${ind.responsible}</span>
+          </div>
+          <div class="space-y-2.5">
+            <h4 class="text-xs font-extrabold text-slate-500 uppercase">الأدلة الرسمية الموثقة (${ind.evidence.length} دليل)</h4>
+            ${ind.evidence.map(ev => {
+              const isCentral = ev.type === "central";
+              return `
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="font-mono text-xs font-black px-2 py-0.5 rounded-lg bg-slate-200 dark:bg-slate-900 text-slate-800 dark:text-cyan-400">${ev.code}</span>
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isCentral ? 'bg-violet-500/15 text-violet-600 dark:text-violet-400' : 'bg-amber-500/15 text-amber-600 dark:text-amber-400'}">
+                      ${isCentral ? 'أمر/وثيقة مركزية من الجامعة (مرجعية)' : 'مطلوب إعداده وتوفيره من الفرع/القسم'}
+                    </span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">${ev.text}</p>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (activeDrawerTab === "proposal") {
+        body.innerHTML = `
+          <div class="space-y-3">
+            <h4 class="text-sm font-extrabold text-slate-900 dark:text-white">خطوات التنفيذ المقترحة لموظفي الفرع:</h4>
+            ${ind.proposals.map((prop, idx) => `
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 flex items-start gap-3">
+                <div class="w-7 h-7 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400 font-black text-xs flex items-center justify-center shrink-0">${idx + 1}</div>
+                <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">${prop}</p>
+              </div>
+            `).join("")}
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-1">
+            <div class="text-xs font-black text-amber-600 dark:text-amber-400">نصيحة ذهبية للجنة الاعتماد (Pro-Tip)</div>
+            <p class="text-xs sm:text-sm text-amber-900 dark:text-amber-200 leading-relaxed">${ind.proTip}</p>
+          </div>
+        `;
+      } else if (activeDrawerTab === "checklist") {
+        const noteVal = branchData.notes[ind.id] || "";
+        body.innerHTML = `
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-extrabold text-slate-500">أشّر على البنود المنجزة لحفظها تلقائياً لـ ${BRANCHES[currentBranch]}</span>
+            <div class="flex items-center gap-2">
+              <button onclick="setAllIndicatorChecks('${ind.id}', true)" class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold hover:bg-emerald-500/25">تحديد الكل كمكتمل</button>
+              <button onclick="setAllIndicatorChecks('${ind.id}', false)" class="px-3 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold hover:bg-slate-300 dark:hover:bg-slate-700">إلغاء التحديد</button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold text-cyan-600 dark:text-cyan-400">أولاً: تحقق الأدلة الرسمية (${ind.evidence.length})</div>
+            ${ind.evidence.map(ev => {
+              const checked = !!branchData.checks[ev.code];
+              return `
+                <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${checked ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/80 hover:border-cyan-500/50'}">
+                  <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheckItem('${ev.code}', this.checked)" class="mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer shrink-0" />
+                  <div class="text-xs sm:text-sm">
+                    <span class="font-mono font-extrabold text-cyan-600 dark:text-cyan-400 ml-1">${ev.code}:</span>
+                    <span class="${checked ? 'line-through opacity-75' : ''}">${ev.text}</span>
+                  </div>
+                </label>
+              `;
+            }).join("")}
+          </div>
+
+          ${(ind.branchTasks && ind.branchTasks.length) ? `
+            <div class="space-y-2 pt-2">
+              <div class="text-xs font-extrabold text-amber-600 dark:text-amber-400">ثانياً: مهام تنفيذية إضافية للفرع (${ind.branchTasks.length})</div>
+              ${ind.branchTasks.map((task, idx) => {
+                const taskId = `${ind.id}_TASK_${idx}`;
+                const checked = !!branchData.checks[taskId];
+                return `
+                  <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${checked ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/80 hover:border-amber-500/50'}">
+                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheckItem('${taskId}', this.checked)" class="mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer shrink-0" />
+                    <span class="text-xs sm:text-sm ${checked ? 'line-through opacity-75' : ''}">${task}</span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          ` : ""}
+
+          <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+            <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300">
+              ملاحظات الفرع / رابط مجلد الأدلة في Google Drive:
+            </label>
+            <textarea rows="3" oninput="saveIndicatorNote('${ind.id}', this.value)" placeholder="أضف رابط مجلد الأدلة أو ملاحظات المتابعة هنا (يُحفظ تلقائياً)..." class="w-full rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 p-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">${noteVal}</textarea>
+          </div>
+        `;
+      }
+    }
+
+    function toggleCheckItem(itemId, isChecked) {
+      branchData.checks[itemId] = isChecked;
+      saveBranchData(currentBranch, branchData);
+      refreshAllUI();
+    }
+
+    function setAllIndicatorChecks(indId, state) {
+      const ind = INDICATORS.find(i => i.id === indId);
+      if (!ind) return;
+      getIndicatorCheckIds(ind).forEach(id => {
+        branchData.checks[id] = state;
+      });
+      saveBranchData(currentBranch, branchData);
+      refreshAllUI();
+    }
+
+    function saveIndicatorNote(indId, text) {
+      branchData.notes[indId] = text;
+      saveBranchData(currentBranch, branchData);
+    }
+
+    // =========================================================================
+    // 8. PRINT / EXPORT COMPLIANCE REPORT & RESET MODAL
+    // =========================================================================
+    function openPrintReport() {
+      const overall = getOverallProgress();
+      const today = new Date().toLocaleDateString("en-GB"); // Western numerals DD/MM/YYYY
+      const container = document.getElementById("print-report-container");
+
+      let html = `
+        <div class="border-b-2 border-slate-800 pb-4 mb-5 flex items-center justify-between">
+          <div>
+            <h1 class="text-xl font-black">جامعة الإمام جعفر الصادق (ع)</h1>
+            <h2 class="text-sm font-bold text-slate-600">تقرير جاهزية المعيار الثامن: المناهج (IJSU8000)</h2>
+          </div>
+          <div class="text-left text-xs font-bold space-y-1">
+            <div>الفرع: ${BRANCHES[currentBranch]}</div>
+            <div>التاريخ: ${today}</div>
+            <div class="text-emerald-700">الجاهزية الكلية: ${overall.pct}% (${overall.completedInds}/21 مؤشر)</div>
+          </div>
+        </div>
+      `;
+
+      ELEMENTS.forEach(el => {
+        const ep = getElementProgress(el.id);
+        const inds = INDICATORS.filter(i => i.elementId === el.id);
+        html += `
+          <div class="mb-6">
+            <h3 class="text-sm font-black bg-slate-100 px-3 py-2 rounded-lg mb-2 flex justify-between">
+              <span>${el.title} (${el.code})</span>
+              <span>${ep.pct}%</span>
+            </h3>
+            <table class="w-full text-xs border-collapse border border-slate-300">
+              <thead>
+                <tr class="bg-slate-50">
+                  <th class="border border-slate-300 p-2 text-right w-24">المؤشر</th>
+                  <th class="border border-slate-300 p-2 text-right">النص والملاحظات</th>
+                  <th class="border border-slate-300 p-2 text-center w-24">الإنجاز</th>
+                  <th class="border border-slate-300 p-2 text-right w-48">الأدلة الناقصة</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${inds.map(ind => {
+                  const p = getIndicatorProgress(ind);
+                  const missing = ind.evidence.filter(ev => !branchData.checks[ev.code]).map(ev => ev.code);
+                  const note = branchData.notes[ind.id] ? `<div class="mt-1 text-[11px] text-blue-700">ملاحظة: ${branchData.notes[ind.id]}</div>` : "";
+                  return `
+                    <tr>
+                      <td class="border border-slate-300 p-2 font-bold">${ind.num}<br/><span class="text-[10px] text-slate-500">${ind.id}</span></td>
+                      <td class="border border-slate-300 p-2">${ind.text}${note}</td>
+                      <td class="border border-slate-300 p-2 text-center font-bold">${p.pct}%<br/><span class="text-[10px]">(${p.done}/${p.total})</span></td>
+                      <td class="border border-slate-300 p-2 text-[10px] font-mono ${missing.length === 0 ? 'text-emerald-700 font-bold' : 'text-rose-700'}">
+                        ${missing.length === 0 ? 'مكتمل بالكامل' : missing.join(', ')}
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      document.getElementById("print-modal").classList.remove("hidden");
+    }
+
+    function closePrintReport() {
+      document.getElementById("print-modal").classList.add("hidden");
+    }
+
+    function openResetModal() {
+      document.getElementById("reset-branch-name").textContent = BRANCHES[currentBranch];
+      document.getElementById("reset-modal").classList.remove("hidden");
+    }
+
+    function closeResetModal() {
+      document.getElementById("reset-modal").classList.add("hidden");
+    }
+
+    function confirmResetBranch() {
+      branchData = { checks: {}, notes: {} };
+      saveBranchData(currentBranch, branchData);
+      closeResetModal();
+      refreshAllUI();
+    }
+
+    // Boot application
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
